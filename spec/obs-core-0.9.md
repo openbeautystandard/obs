@@ -178,6 +178,7 @@ Relations between concepts:
 | `mayInclude` | a line naming both is one line of the first: "Cut & Blowdry" is a haircut. It does **not** mean every haircut includes a blowout (OBS-4). What a particular offering includes or charges separately is the provider's to say (`includes`, `charged_separately`), and that wins (OBS-29). |
 | `notWith` | a phrase that, when present, means the concept is not what the line says ("Brazilian blowout" is not a blowout). |
 | `hasFacet` | which facets matter for this concept's price comparison (section 6). |
+| `usualValue` | the value of a facet a concept has unless the line says another: a facial is on the face, so "Face Firming Facial" is area unstated and compared with facials, while "Belly Facial" (area chest) is its own price group (OBS-36). |
 | `doneBy` | the professions that do a category's services (informative). |
 
 A code identifies **what service**; facets say **which variant**. Variants are never encoded as codes:
@@ -301,7 +302,8 @@ SHA-256 checksums and a manifest naming the release, the ontology version and th
 (`scripts/build_exports.py`). Exports MUST NOT be edited by hand. The RDF exports are also an OWL ontology
 (`https://openbeautystandard.org/ns`): OBS's own terms are declared there with a label, a meaning, a domain and
 a range: `obs:mayInclude` (what a service may include), `obs:hasFacet` (the facets that mean something for a
-service and its narrower concepts), `obs:default` (a facet's default value), `obs:notWith`, `obs:doneBy`,
+service and its narrower concepts), `obs:usualValue` (the value a concept has unless a line says another),
+`obs:default` (a facet's default value), `obs:notWith`, `obs:doneBy`,
 `obs:readFromMenus`, `obs:key`, `obs:level` and the `obs:Code` datatype.
 
 **schema.org** (informative, OBS-9). A menu line MAY be published as an `Offer` whose `itemOffered` is a `Service` with
@@ -362,5 +364,5 @@ Before 1.0, an external review group (working professionals across disciplines, 
 engineers, standards and AI-integration specialists) reviews the draft; its feedback, the decisions and what
 stays open are published in the repository. Every concept gets a normative definition before 1.0.
 Proposals are public; changes in meaning are reviewed by beauty professionals as well as engineers and
-decided with a public reason. Licences are proposed in [../LICENSING.md](../LICENSING.md), subject to legal
-review: Apache 2.0 for this specification and the code, CC BY 4.0 for the vocabulary and documentation.
+decided with a public reason. Licences ([../LICENSING.md](../LICENSING.md)): Apache 2.0 for this
+specification and the code, CC BY 4.0 for the vocabulary and documentation.

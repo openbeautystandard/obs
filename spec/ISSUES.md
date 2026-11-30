@@ -1,6 +1,6 @@
 # OBS: issues
 
-**Snapshot at OBS 0.9.5.** The live tracker, with every decision and its reasoning, is
+**Snapshot at OBS 0.9.6.** The live tracker, with every decision and its reasoning, is
 [GitHub Issues](https://github.com/openbeautystandard/obs/issues): comment there, or open a new issue.
 Decided issues are closed with the decision in the closing comment; open ones say what's next.
 
@@ -20,9 +20,9 @@ Decided issues are closed with the decision in the closing comment; open ones sa
 | [#12](https://github.com/openbeautystandard/obs/issues/12) | OBS-12: Languages | decided | spec |
 | [#13](https://github.com/openbeautystandard/obs/issues/13) | OBS-13: Price comparison left out men's, kids', masters' and new-client prices | decided | spec |
 | [#14](https://github.com/openbeautystandard/obs/issues/14) | OBS-14: Picked-only makeup terms | decided | spec, conformance |
-| [#15](https://github.com/openbeautystandard/obs/issues/15) | OBS-15: Independent evaluation before 1.0 | needs people | before 1.0 |
+| [#15](https://github.com/openbeautystandard/obs/issues/15) | OBS-15: Independent evaluation before 1.0 | closed | before 1.0 |
 | [#16](https://github.com/openbeautystandard/obs/issues/16) | OBS-16: Packages and combinations | decided | spec |
-| [#17](https://github.com/openbeautystandard/obs/issues/17) | OBS-17: Licences, contributor terms and trademark: legal review | needs people | governance, before 1.0 |
+| [#17](https://github.com/openbeautystandard/obs/issues/17) | OBS-17: Licences, contributor terms and trademark: legal review | closed | governance, before 1.0 |
 | [#18](https://github.com/openbeautystandard/obs/issues/18) | OBS-18: Code order before the freeze | decided | spec |
 | [#19](https://github.com/openbeautystandard/obs/issues/19) | OBS-19: Definitions for every concept | needs people | ontology, before 1.0 |
 | [#20](https://github.com/openbeautystandard/obs/issues/20) | OBS-20: Test for a retired code | decided | conformance |
@@ -41,4 +41,4 @@ Decided issues are closed with the decision in the closing comment; open ones sa
 | [#33](https://github.com/openbeautystandard/obs/issues/33) | OBS-33: Lived-in and dimensional color as techniques | decided | ontology |
 | [#34](https://github.com/openbeautystandard/obs/issues/34) | OBS-34: "Soak Off" read as a combination | closed | reader |
 | [#35](https://github.com/openbeautystandard/obs/issues/35) | OBS-35: Relaxed compatibility | decided | spec |
-| [#36](https://github.com/openbeautystandard/obs/issues/36) | OBS-36: A back facial has no area (facials have no area facet) | open |  |
+| [#36](https://github.com/openbeautystandard/obs/issues/36) | OBS-36: A back facial has no area (facials have no area facet) | closed |  |

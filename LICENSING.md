@@ -1,8 +1,8 @@
-# OBS licensing (proposed)
+# OBS licensing
 
-**Status: a proposal, 30 November 2026. Not reviewed by counsel. The rights holder is Revelle LLC. Nothing here grants anything until it is approved and published.** No licence
-files are in this folder yet on purpose: they go in with the approved release, one per artifact, never as a
-blanket licence on the whole repository.
+**Status: adopted, 30 November 2026 (OBS-17). The rights holder is Revelle LLC.** The licence texts are in
+[LICENSE](LICENSE) (Apache 2.0) and [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0); this table says which covers what.
+Files that carry an `SPDX-License-Identifier` say so themselves.
 
 | What | Licence | SPDX |
 | --- | --- | --- |
@@ -14,13 +14,13 @@ blanket licence on the whole repository.
 | Revelle LLC's menu corpus, readings, directory, enrichment and other systems | not part of OBS; all rights reserved | none |
 | The OBS and REVELLE names and marks | a separate trademark policy; no endorsement implied | none |
 
-Notes for review:
+Notes:
 
 - The licences cover only what REVELLE wrote. They are granted by Revelle LLC and claim nothing over the trade's words ("balayage"), over
   any business's menu, or over another platform's classification. A crosswalk to a platform's own list is
   published only where that platform's terms allow, and reviewed separately.
 - Apache 2.0's patent grant covers only what its terms say; it is not a promise of freedom to operate.
-- Contributions: DCO sign-off proposed (to confirm). A contributor confirms they have the right to submit
+- Contributions: a DCO sign-off (`git commit -s`). A contributor confirms they have the right to submit
   and that nothing confidential or third-party is included.
 - Precedent, for the reader's interest only: MCP's August 2026 change put new code and specification
   contributions under Apache 2.0 and documentation under CC BY 4.0

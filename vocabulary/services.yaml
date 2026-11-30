@@ -766,7 +766,8 @@
       ultrasonic scrubbing, ultrasonic blade, ultrasonic cleanse, ice globes, cold globes, hydro glow, face mapping, classic
         facial]
     not_with: [wax, waxing, facial wax, facial waxing, facial hair, photo facial]
-    facets: [audience]
+    facets: [audience, area]
+    usual: {area: face}             # a facial is the face's unless the line says another area (OBS-36)
     includes: [skin.devices, skin.facial.extractions, skin.facial.dermaplaning]
     was:
       need: [skin.facials]
@@ -805,6 +806,7 @@
     - key: skin.facial.back
       label: Back facial
       slug: back-facials
+      usual: {area: back}
       words: [back facial, backcial, back treatment]
       was:
         spec: [Back Facials]

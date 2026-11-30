@@ -29,7 +29,7 @@ from obs_paths import OBS, READER, VOCAB  # noqa: E402
 
 ROOT = OBS
 SRC = VOCAB
-SPEC_VERSION = '0.9.5'
+SPEC_VERSION = '0.9.6'
 BASE = 'https://openbeautystandard.org/'
 NS = BASE + 'ns#'
 LICENCE = 'https://creativecommons.org/licenses/by/4.0/'
@@ -140,6 +140,10 @@ TERMS = (
      'A facet that means something for this service and its narrower concepts (highlights: extent; waxing: area). '
      'Prices are compared only between offerings with the same value of each such facet.',
      'skos:Concept', 'skos:Collection'),
+    ('usualValue', 'object', 'usual value',
+     'The value of a facet this service has when a line names it: a facial is on the face, so "Face Firming Facial" is a '
+     'facial with area unstated, while "Belly Facial" is area chest. Reads the same as saying nothing.',
+     'skos:Concept', 'skos:Concept'),
     ('default', 'object', 'default value',
      "The value a facet takes when a menu line doesn't say (area: unstated; visit: full).",
      'skos:Collection', 'skos:Concept'),
@@ -237,6 +241,8 @@ def graph(data: dict[str, Any]):  # type: ignore[no-untyped-def]
             g.add((u, OBS.notWith, Literal(str(phrase), lang='en')))
         for f in s.get('facets') or []:
             g.add((u, OBS.hasFacet, URIRef(facet_uri(f))))
+        for f, value in (s.get('usual') or {}).items():
+            g.add((u, OBS.usualValue, URIRef(facet_uri(f, value))))
         for trade in s.get('trades') or []:
             g.add((u, OBS.doneBy, Literal(str(trade))))
         if s.get('read') is False:

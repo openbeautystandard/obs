@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.6 (2026-11-30)
+
+Licences adopted (OBS-17): Apache 2.0 for the specification and code (LICENSE), CC BY 4.0 for the vocabulary, exports and documentation (LICENSE-CC-BY-4.0), granted by Revelle LLC; contributions take a DCO sign-off. No separate evaluation gate before 1.0 (OBS-15): the conformance suite, the playground and public issues are the review. Facials have the area facet (OBS-36): underarm, butt, belly and neck facials are their own price groups; a concept can name the value it usually has (`usual`, `obs:usualValue`: a facial's area is the face, a back facial's the back), which reads the same as saying nothing. No codes changed.
+
+Codes: frozen, compared with 0.9.5.
+Ontology `7a9533f3fec8`. Specification: [/specification/0.9.6/](/specification/0.9.6/); downloads: [/downloads/0.9.6/](/downloads/0.9.6/).
+
 ## 0.9.5 (2026-11-30)
 
 Reader fixes: OBS-1, OBS-2 and OBS-34 closed, OBS-25 closed (resolved by 0.9.3's scope). The reference reader no longer reads a service word in a line's name as a second service ("The Blonde Reset — Full Foil, Long Hair" is highlights), keeps an area only for services that have one ("Back to Roots — Root Touch-Up", hair lengths), and reads "Soak Off" or "Gel Removal" as the service its heading names. Checked against 93,933 real menu lines: no line moved between comparable and not comparable. Four conformance cases added; the runner reads a facet left out as unstated (Core 6). Whitepaper section 10 notes both fixes. New: OBS-36 (a back facial has no area). No codes changed.

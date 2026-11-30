@@ -21,3 +21,5 @@ cases:
 - {id: area-only-where-it-means-something, about: "OBS-2: no area for a service without one", text: "Back to Basics — Root Touch-Up", heading: Color, expect: {codes: ['01.04.02'], facets: {area: unstated}}}
 - {id: removal-under-its-heading, about: "OBS-34: a removal under Enhancements is the enhancements' removal", text: Soak Off, heading: Enhancements, expect: {codes: ['02.03'], facets: {line: service, visit: removal}}}
 - {id: removal-under-manicures, about: "OBS-34: under Manicures, the manicure's", text: Gel Removal, heading: Manicures, expect: {codes: ['02.01'], facets: {visit: removal}}}
+- {id: facial-usual-area, about: "OBS-36: a facial is on the face unless the line says another area", text: Face Firming Facial, heading: Facials, expect: {codes: ['06.01'], facets: {area: unstated}}}
+- {id: facial-other-area, about: "OBS-36: a belly facial is a facial, area chest", text: Belly Facial, heading: Facials, expect: {codes: ['06.01'], facets: {area: chest}}}

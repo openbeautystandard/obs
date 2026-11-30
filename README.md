@@ -40,9 +40,9 @@ print(c.codes(tax), c.extent, c.length)            # ['01.04.06'] partial long
 
 ## Licences
 
-Proposed, not yet reviewed by counsel: Apache 2.0 for the specification and code, CC BY 4.0 for the
-vocabulary and documentation. See [LICENSING.md](LICENSING.md). **No licence is granted until the licence
-files are added**; until then, please ask before reusing.
+Apache 2.0 for the specification and code ([LICENSE](LICENSE)), CC BY 4.0 for the vocabulary and
+documentation ([LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0)). Which covers what: [LICENSING.md](LICENSING.md).
+Rights holder: Revelle LLC.
 
 ## Contributing and governance
 
