@@ -168,8 +168,9 @@ def reader_tests(r: Report, read: Callable[[str, Any], dict[str, Any]]) -> None:
         if sorted(got.get('codes') or []) != sorted(want.get('codes') or []):
             bad.append(f"codes {got.get('codes')} (expected {want.get('codes')})")
         for f, v in (want.get('facets') or {}).items():
-            if (got.get('facets') or {}).get(f) != v:
-                bad.append(f"{f} {(got.get('facets') or {}).get(f)!r} (expected {v!r})")
+            said = (got.get('facets') or {}).get(f, 'unstated')     # a facet left out is unstated (Core 6)
+            if said != v:
+                bad.append(f"{f} {said!r} (expected {v!r})")
         r.add(2, f"R-{case['id']}", not bad, '; '.join(bad))
 
 

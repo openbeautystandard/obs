@@ -1,13 +1,13 @@
 # OBS: issues
 
-**Snapshot at OBS 0.9.4.** The live tracker, with every decision and its reasoning, is
+**Snapshot at OBS 0.9.5.** The live tracker, with every decision and its reasoning, is
 [GitHub Issues](https://github.com/openbeautystandard/obs/issues): comment there, or open a new issue.
 Decided issues are closed with the decision in the closing comment; open ones say what's next.
 
 | Issue | Title | Status | Area |
 | --- | --- | --- | --- |
-| [#1](https://github.com/openbeautystandard/obs/issues/1) | OBS-1: Brand words read as services ("The Blonde Reset") | in progress | reader, before 1.0 |
-| [#2](https://github.com/openbeautystandard/obs/issues/2) | OBS-2: A facet recorded for a concept that doesn't have it ("Back to Roots" → area: back) | in progress | reader, before 1.0 |
+| [#1](https://github.com/openbeautystandard/obs/issues/1) | OBS-1: Brand words read as services ("The Blonde Reset") | closed | reader, before 1.0 |
+| [#2](https://github.com/openbeautystandard/obs/issues/2) | OBS-2: A facet recorded for a concept that doesn't have it ("Back to Roots" → area: back) | closed | reader, before 1.0 |
 | [#3](https://github.com/openbeautystandard/obs/issues/3) | OBS-3: Set and starting prices in one price group | decided | spec |
 | [#4](https://github.com/openbeautystandard/obs/issues/4) | OBS-4: "includes" reads as universal | decided | spec |
 | [#5](https://github.com/openbeautystandard/obs/issues/5) | OBS-5: Interval facet for fills ("2 week") | decided | spec |
@@ -30,7 +30,7 @@ Decided issues are closed with the decision in the closing comment; open ones sa
 | [#22](https://github.com/openbeautystandard/obs/issues/22) | OBS-22: Location in search | decided | spec |
 | [#23](https://github.com/openbeautystandard/obs/issues/23) | OBS-23: What a provider extension may carry | decided | spec |
 | [#24](https://github.com/openbeautystandard/obs/issues/24) | OBS-24: CI in the public repository | decided | conformance |
-| [#25](https://github.com/openbeautystandard/obs/issues/25) | OBS-25: Reserved domains, and "Beard Trim" read as a haircut | in progress | reader, before 1.0 |
+| [#25](https://github.com/openbeautystandard/obs/issues/25) | OBS-25: Reserved domains, and "Beard Trim" read as a haircut | closed | reader, before 1.0 |
 | [#26](https://github.com/openbeautystandard/obs/issues/26) | OBS-26: Reading duration, quantity and the other new fields from menus | later | reader |
 | [#27](https://github.com/openbeautystandard/obs/issues/27) | OBS-27: Release numbering | decided | governance |
 | [#28](https://github.com/openbeautystandard/obs/issues/28) | OBS-28: External review group | needs people | governance, before 1.0 |
@@ -39,5 +39,6 @@ Decided issues are closed with the decision in the closing comment; open ones sa
 | [#31](https://github.com/openbeautystandard/obs/issues/31) | OBS-31: Men's and kids' cuts as techniques | decided | ontology |
 | [#32](https://github.com/openbeautystandard/obs/issues/32) | OBS-32: Bridal hair and makeup as services | decided | ontology |
 | [#33](https://github.com/openbeautystandard/obs/issues/33) | OBS-33: Lived-in and dimensional color as techniques | decided | ontology |
-| [#34](https://github.com/openbeautystandard/obs/issues/34) | OBS-34: "Soak Off" read as a combination | in progress | reader |
+| [#34](https://github.com/openbeautystandard/obs/issues/34) | OBS-34: "Soak Off" read as a combination | closed | reader |
 | [#35](https://github.com/openbeautystandard/obs/issues/35) | OBS-35: Relaxed compatibility | decided | spec |
+| [#36](https://github.com/openbeautystandard/obs/issues/36) | OBS-36: A back facial has no area (facials have no area facet) | open |  |

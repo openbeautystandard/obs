@@ -17,3 +17,7 @@ cases:
 - {id: partial-long, text: "Partial Balayage – Long Hair", heading: Color, expect: {codes: ['01.04.06'], facets: {extent: partial, length: long}}}
 - {id: unknown, text: Oxygen Glow Ritual, heading: Studio Rituals, expect: {codes: []}}
 - {id: picked-only-never-read, about: "OBS-14: makeup looks are picked by a professional, never read from a menu", text: Soft Glam Makeup, heading: Makeup, expect: {codes: ['07.01']}}
+- {id: name-word-not-a-service, about: "OBS-1: a word in a line's name isn't a second service", text: "The Blonde Refresh — Full Foil, Long Hair", heading: Color, expect: {codes: ['01.04.04'], facets: {line: service, extent: full, length: long}}}
+- {id: area-only-where-it-means-something, about: "OBS-2: no area for a service without one", text: "Back to Basics — Root Touch-Up", heading: Color, expect: {codes: ['01.04.02'], facets: {area: unstated}}}
+- {id: removal-under-its-heading, about: "OBS-34: a removal under Enhancements is the enhancements' removal", text: Soak Off, heading: Enhancements, expect: {codes: ['02.03'], facets: {line: service, visit: removal}}}
+- {id: removal-under-manicures, about: "OBS-34: under Manicures, the manicure's", text: Gel Removal, heading: Manicures, expect: {codes: ['02.01'], facets: {visit: removal}}}

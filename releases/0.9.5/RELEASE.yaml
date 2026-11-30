@@ -1,0 +1,14 @@
+release: 0.9.5
+date: '2026-11-30'
+status: public draft for comment
+ontology: 892d853b382d
+codes: frozen
+notes: "Reader fixes: OBS-1, OBS-2 and OBS-34 closed, OBS-25 closed (resolved by 0.9.3's\
+  \ scope). The reference reader no longer reads a service word in a line's name as\
+  \ a second service (\"The Blonde Reset \u2014 Full Foil, Long Hair\" is highlights),\
+  \ keeps an area only for services that have one (\"Back to Roots \u2014 Root Touch-Up\"\
+  , hair lengths), and reads \"Soak Off\" or \"Gel Removal\" as the service its heading\
+  \ names. Checked against 93,933 real menu lines: no line moved between comparable\
+  \ and not comparable. Four conformance cases added; the runner reads a facet left\
+  \ out as unstated (Core 6). Whitepaper section 10 notes both fixes. New: OBS-36\
+  \ (a back facial has no area). No codes changed."

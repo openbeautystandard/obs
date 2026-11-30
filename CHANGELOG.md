@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.5 (2026-11-30)
+
+Reader fixes: OBS-1, OBS-2 and OBS-34 closed, OBS-25 closed (resolved by 0.9.3's scope). The reference reader no longer reads a service word in a line's name as a second service ("The Blonde Reset — Full Foil, Long Hair" is highlights), keeps an area only for services that have one ("Back to Roots — Root Touch-Up", hair lengths), and reads "Soak Off" or "Gel Removal" as the service its heading names. Checked against 93,933 real menu lines: no line moved between comparable and not comparable. Four conformance cases added; the runner reads a facet left out as unstated (Core 6). Whitepaper section 10 notes both fixes. New: OBS-36 (a back facial has no area). No codes changed.
+
+Codes: frozen, compared with 0.9.4.
+Ontology `892d853b382d`. Specification: [/specification/0.9.5/](/specification/0.9.5/); downloads: [/downloads/0.9.5/](/downloads/0.9.5/).
+
 ## 0.9.4 (2026-11-30)
 
 OBS as a taxonomy and an ontology. `obs.ttl` and `obs.jsonld` now declare themselves as an OWL ontology (`https://openbeautystandard.org/ns`, with its version, licence and specification) and define every OBS term with a label, a meaning, a domain and a range: `obs:mayInclude` (what a service may include) and `obs:hasFacet` (the facets that mean something for a service) as object properties, `obs:default`, `obs:notWith`, `obs:doneBy`, `obs:readFromMenus`, `obs:key`, `obs:level` and the `obs:Code` datatype, so Protégé, reasoners and SPARQL know what they mean. No codes, concepts or words changed.
