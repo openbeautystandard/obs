@@ -18,3 +18,5 @@ reviewed by working beauty professionals as well as engineers.
 
 Please don't send: anyone's menu or photos, personal information about clients or staff, confidential
 material, or another company's classification.
+
+Questions, or something you'd rather not raise in public: [support@hellorevelle.com](mailto:support@hellorevelle.com).

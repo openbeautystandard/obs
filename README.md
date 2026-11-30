@@ -47,4 +47,6 @@ files are added**; until then, please ask before reusing.
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md). The founding paper is
 *The Language of Beauty* (REVELLE Research, Whitepaper 001): https://openbeautystandard.org/whitepaper/
 
+Contact: support@hellorevelle.com
+
 An open industry initiative founded and maintained by [Revelle LLC](https://hellorevelle.com). © 2026 Revelle LLC.
