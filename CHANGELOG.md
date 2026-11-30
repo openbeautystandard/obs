@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.4 (2026-11-30)
+
+OBS as a taxonomy and an ontology. `obs.ttl` and `obs.jsonld` now declare themselves as an OWL ontology (`https://openbeautystandard.org/ns`, with its version, licence and specification) and define every OBS term with a label, a meaning, a domain and a range: `obs:mayInclude` (what a service may include) and `obs:hasFacet` (the facets that mean something for a service) as object properties, `obs:default`, `obs:notWith`, `obs:doneBy`, `obs:readFromMenus`, `obs:key`, `obs:level` and the `obs:Code` datatype, so Protégé, reasoners and SPARQL know what they mean. No codes, concepts or words changed.
+
+Codes: frozen, compared with 0.9.3.
+Ontology `c3cb62b3a4dc`. Specification: [/specification/0.9.4/](/specification/0.9.4/); downloads: [/downloads/0.9.4/](/downloads/0.9.4/).
+
 ## 0.9.3 (2026-11-30)
 
 All of beauty: barbering, permanent makeup, massage and spa, piercing, teeth and image consulting have codes, and only what isn't beauty is outside OBS (OBS-30, decided). Barbering is hair (fades, clipper cuts, line-ups, designs, beards, shaves); OBS Wellness (20 Massage & bodywork, 21 Spa & thermal), OBS Permanent Makeup & Piercing (30, 31) and OBS Beauty-Adjacent (35 Smile, 36 Image & color consulting) are draft extensions; future categories start at 40.

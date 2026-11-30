@@ -1,7 +1,8 @@
 # Open Beauty Standard (OBS)
 
-**A common language for beauty services.** OBS is an open ontology for describing, discovering and comparing
-beauty services across menus, software and AI agents. Website: **https://openbeautystandard.org**
+**A common language for beauty services.** OBS is an open standard for describing, discovering and comparing
+beauty services across menus, software and AI agents: a taxonomy of every beauty service, each with a
+permanent code, and an ontology of how services relate and which prices are like for like. Website: **https://openbeautystandard.org**
 
 **Status: 0.9, a public draft for comment (beta).** Not approved; open decisions are in
 [spec/ISSUES.md](spec/ISSUES.md). Comments are welcome as issues.

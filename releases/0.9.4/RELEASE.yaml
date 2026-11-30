@@ -1,0 +1,13 @@
+release: 0.9.4
+date: '2026-11-30'
+status: public draft for comment
+ontology: c3cb62b3a4dc
+codes: frozen
+notes: "OBS as a taxonomy and an ontology. `obs.ttl` and `obs.jsonld` now declare\
+  \ themselves as an OWL ontology (`https://openbeautystandard.org/ns`, with its version,\
+  \ licence and specification) and define every OBS term with a label, a meaning,\
+  \ a domain and a range: `obs:mayInclude` (what a service may include) and `obs:hasFacet`\
+  \ (the facets that mean something for a service) as object properties, `obs:default`,\
+  \ `obs:notWith`, `obs:doneBy`, `obs:readFromMenus`, `obs:key`, `obs:level` and the\
+  \ `obs:Code` datatype, so Prot\xE9g\xE9, reasoners and SPARQL know what they mean.\
+  \ No codes, concepts or words changed."

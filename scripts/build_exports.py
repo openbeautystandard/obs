@@ -29,7 +29,7 @@ from obs_paths import OBS, READER, VOCAB  # noqa: E402
 
 ROOT = OBS
 SRC = VOCAB
-SPEC_VERSION = '0.9.3'
+SPEC_VERSION = '0.9.4'
 BASE = 'https://openbeautystandard.org/'
 NS = BASE + 'ns#'
 LICENCE = 'https://creativecommons.org/licenses/by/4.0/'
@@ -129,6 +129,72 @@ def check(data: dict[str, Any]) -> list[str]:
     return problems
 
 
+# OBS's own terms, declared so ontology tools (Protégé, reasoners, SPARQL) know what each one means and connects:
+# (local name, kind, label, comment, domain, range). Kinds: object (links two things), data (a value), datatype.
+TERMS = (
+    ('mayInclude', 'object', 'may include',
+     'A service that commonly comes with this one, so a line naming both is still this one service (brow lamination '
+     'may include brow tint; "Shampoo, Cut & Blowdry" is a haircut). Not a claim that every provider includes it.',
+     'skos:Concept', 'skos:Concept'),
+    ('hasFacet', 'object', 'has facet',
+     'A facet that means something for this service and its narrower concepts (highlights: extent; waxing: area). '
+     'Prices are compared only between offerings with the same value of each such facet.',
+     'skos:Concept', 'skos:Collection'),
+    ('default', 'object', 'default value',
+     "The value a facet takes when a menu line doesn't say (area: unstated; visit: full).",
+     'skos:Collection', 'skos:Concept'),
+    ('notWith', 'data', 'not with',
+     'Words that, on the same menu line, mean the line is not this service ("brazilian blowout" is not a blowout).',
+     'skos:Concept', 'rdf:langString'),
+    ('doneBy', 'data', 'done by', 'The trade that usually provides this category (hair, nail, esthetician, medical...).',
+     'skos:Concept', 'xsd:string'),
+    ('readFromMenus', 'data', 'read from menus',
+     'False for a concept a professional picks but a reader never assigns from menu words.',
+     'skos:Concept', 'xsd:boolean'),
+    ('key', 'data', 'key', 'The permanent text key of a concept (hair.color.balayage); never reused.',
+     'skos:Concept', 'xsd:string'),
+    ('level', 'data', 'level', 'Where a concept sits in the services tree: category, service or technique.',
+     'skos:Concept', 'xsd:string'),
+    ('version', 'data', 'version', 'The OBS release a concept scheme belongs to.', 'skos:ConceptScheme', 'xsd:string'),
+    ('Code', 'datatype', 'OBS code',
+     'A permanent numeric code, two digits per level, dot-separated, a string never a number: 01 (Hair), 01.04 '
+     '(Hair color), 01.04.06 (Balayage).', None, None),
+)
+
+
+def terms(g, OBS):  # type: ignore[no-untyped-def]
+    """The ontology itself and its terms, declared in the graph."""
+    from rdflib import OWL, RDF, RDFS, SKOS, XSD, Literal, URIRef
+    from rdflib.namespace import DCTERMS
+    names = {'skos:Concept': SKOS.Concept, 'skos:Collection': SKOS.Collection,
+             'skos:ConceptScheme': SKOS.ConceptScheme, 'rdf:langString': RDF.langString,
+             'xsd:string': XSD.string, 'xsd:boolean': XSD.boolean}
+    onto = URIRef(NS.rstrip('#'))
+    g.bind('owl', OWL)
+    g.bind('rdfs', RDFS)
+    g.add((onto, RDF.type, OWL.Ontology))
+    g.add((onto, RDFS.label, Literal('Open Beauty Standard (OBS)', lang='en')))
+    g.add((onto, RDFS.comment, Literal(
+        'An open taxonomy and ontology of beauty services: every service a permanent code, its facets, what it may '
+        'include, and which prices are like for like. Services, facets, expertise, occasions and salon facts are SKOS '
+        'concept schemes; the terms below are OBS\'s own.', lang='en')))
+    g.add((onto, OWL.versionInfo, Literal(SPEC_VERSION)))
+    g.add((onto, OWL.versionIRI, URIRef(f'{BASE}downloads/{SPEC_VERSION}/obs.ttl')))
+    g.add((onto, DCTERMS.license, URIRef(LICENCE)))
+    g.add((onto, RDFS.seeAlso, URIRef(f'{BASE}specification/{SPEC_VERSION}/')))
+    kinds = {'object': OWL.ObjectProperty, 'data': OWL.DatatypeProperty, 'datatype': RDFS.Datatype}
+    for name, kind, label, comment, domain, rng in TERMS:
+        u = OBS[name]
+        g.add((u, RDF.type, kinds[kind]))
+        g.add((u, RDFS.label, Literal(label, lang='en')))
+        g.add((u, RDFS.comment, Literal(comment, lang='en')))
+        g.add((u, RDFS.isDefinedBy, onto))
+        if domain:
+            g.add((u, RDFS.domain, names[domain]))
+        if rng:
+            g.add((u, RDFS.range, names[rng]))
+
+
 def graph(data: dict[str, Any]):  # type: ignore[no-untyped-def]
     from rdflib import RDF, SKOS, Graph, Literal, Namespace, URIRef
     from rdflib.namespace import DCTERMS, XSD
@@ -144,6 +210,8 @@ def graph(data: dict[str, Any]):  # type: ignore[no-untyped-def]
         g.add((s, SKOS.prefLabel, Literal(f'OBS {name.replace("-", " ")}', lang='en')))
         g.add((s, DCTERMS.license, URIRef(LICENCE)))
         g.add((s, OBS.version, Literal(SPEC_VERSION)))
+
+    terms(g, OBS)
 
     def words(u: URIRef, ws: list[str] | None) -> None:
         for w in ws or []:

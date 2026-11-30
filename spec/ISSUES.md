@@ -1,6 +1,6 @@
 # OBS: issues
 
-**Snapshot at OBS 0.9.3.** The live tracker, with every decision and its reasoning, is
+**Snapshot at OBS 0.9.4.** The live tracker, with every decision and its reasoning, is
 [GitHub Issues](https://github.com/openbeautystandard/obs/issues): comment there, or open a new issue.
 Decided issues are closed with the decision in the closing comment; open ones say what's next.
 

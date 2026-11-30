@@ -298,7 +298,11 @@ anything read elsewhere; freshness is judged by `observed_at`, by the client.
 
 Each release is published from the YAML source as SKOS in Turtle and JSON-LD, and as YAML and JSON, with
 SHA-256 checksums and a manifest naming the release, the ontology version and the source commit
-(`scripts/build_exports.py`). Exports MUST NOT be edited by hand.
+(`scripts/build_exports.py`). Exports MUST NOT be edited by hand. The RDF exports are also an OWL ontology
+(`https://openbeautystandard.org/ns`): OBS's own terms are declared there with a label, a meaning, a domain and
+a range: `obs:mayInclude` (what a service may include), `obs:hasFacet` (the facets that mean something for a
+service and its narrower concepts), `obs:default` (a facet's default value), `obs:notWith`, `obs:doneBy`,
+`obs:readFromMenus`, `obs:key`, `obs:level` and the `obs:Code` datatype.
 
 **schema.org** (informative, OBS-9). A menu line MAY be published as an `Offer` whose `itemOffered` is a `Service` with
 `serviceType` = the concept's label, `additionalType` = the concept's address, and `category` = the facet
