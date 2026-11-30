@@ -1,0 +1,37 @@
+# Alder & Finch Beauty Studio: an invented salon in Minneapolis, Minnesota. Every name, service and price
+# here is made up; it is not a real business. Prices in US dollars.
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# `expect` is what the reference reader returns today (OBS 0.9.0, ontology d5836a549d02). Two
+# rows are known misreads, kept as they are and marked with their issue (../spec/ISSUES.md): when the
+# issue is fixed, change `expect` and drop `known_issue`. Checked by ../scripts/check_fixtures.py.
+salon: Alder & Finch Beauty Studio
+lines:
+- {n: 1, heading: Color, text: "The Sunlit Edit — Partial Highlights, Long Hair", price: 185, price_type: from,
+   expect: {services: [hair.color.highlights], line: service, extent: partial, length: long, basis: from,
+            price_group: "hair.color.highlights|extent:partial|length:long"}}
+- {n: 2, heading: Color, text: "The Blonde Reset — Full Foil, Long Hair", price: 260, price_type: fixed,
+   expect: {services: [hair.color.blonding, hair.color.highlights], line: combo, extent: full, length: long, price_group: null},
+   known_issue: OBS-1, should: {services: [hair.color.highlights], price_group: "hair.color.highlights|extent:full|length:long"}}
+- {n: 3, heading: Color, text: "Lived-In Balayage — Partial, Medium Hair", price: 195, price_type: fixed,
+   expect: {services: [hair.color.balayage], extent: partial, length: medium,
+            price_group: "hair.color.balayage|extent:partial|length:medium"}}
+- {n: 4, heading: Color, text: "Back to Roots — Root Touch-Up", price: 95, price_type: fixed,
+   expect: {services: [hair.color.roots], area: back, price_group: "hair.color.roots|extent:unstated|length:unstated"},
+   known_issue: OBS-2, should: {area: unstated}}
+- {n: 5, heading: Haircuts, text: "The Signature Cut + Blowdry", price: 85, price_type: fixed,
+   expect: {services: [hair.cut], line: service, price_group: "hair.cut|length:unstated"}}
+- {n: 6, heading: Haircuts, text: "Little Finch — Kids Cut, 12 & Under", price: 40, price_type: fixed,
+   expect: {services: [hair.cut.kids], audience: kids, price_group: null}}
+- {n: 7, heading: Nails, text: "The Soft Sculpt — Gel-X Full Set", price: 95, price_type: fixed,
+   expect: {services: [nails.enhancements.gel_x], visit: full, price_group: "nails.enhancements.gel_x|visit:full|length:unstated"}}
+- {n: 8, heading: Lashes, text: "The Velvet Volume — Volume Lash Full Set", price: 165, price_type: fixed,
+   expect: {services: [lashes.extensions.volume], visit: full, price_group: "lashes.extensions.volume|visit:full"}}
+- {n: 9, heading: Lashes, text: "Volume 2 Week Fill", price: 85, price_type: fixed,
+   expect: {services: [lashes.extensions.volume], visit: fill, price_group: "lashes.extensions.volume|visit:fill"}}
+- {n: 10, heading: Waxing, text: "Chin", price: 18, price_type: fixed,
+   expect: {services: [hair_removal.wax], area: chin, via: section, price_group: "hair_removal.wax|area:chin"}}
+- {n: 11, heading: Beauty Packages, text: "Signature Haircut Trio — 3 Visits", price: 225, price_type: fixed,
+   expect: {services: [hair.cut], line: package, price_group: null}}
+- {n: 12, heading: Studio Rituals, text: "Oxygen Glow Ritual", price: 110, price_type: fixed,
+   expect: {services: [], price_group: null}}

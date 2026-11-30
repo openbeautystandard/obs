@@ -1,0 +1,19 @@
+name: checks
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Code registry (append-only; no released code changed or dropped)
+        run: python scripts/codes.py check
+      - name: Reader fixtures
+        run: python scripts/check_fixtures.py
+      - name: Conformance self-test of the reference implementation
+        run: python conformance/run.py --mcp --reader reference
+      - name: Exports build and read back
+        run: python scripts/build_exports.py

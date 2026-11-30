@@ -1,0 +1,12 @@
+# Juniper Row Salon, Brooklyn: an invented provider. Every name and price here is made up.
+# SPDX-License-Identifier: CC-BY-4.0
+provider_id: juniper-row.example
+source_url: https://juniper-row.example/menu
+observed_at: '2026-11-30'
+lines:
+- {id: j1, heading: Color, text: "Partial Balayage – Long Hair", price: 220, price_type: fixed}
+- {id: j2, heading: Color, text: "Full Balayage – Short Hair", price: 245, price_type: fixed}
+- {id: j3, heading: Color, text: "Full Foil – Long Hair", price: 240, price_type: fixed}
+- {id: j4, heading: Haircuts, text: "Kids Cut (12 & under)", price: 35, price_type: fixed}
+- {id: j5, heading: Lashes, text: "Volume 2 Week Fill", price: 90, price_type: fixed}
+- {id: j6, heading: Nails, text: "Gel-X Full Set", price: 100, price_type: fixed}

@@ -1,23 +1,50 @@
 # Open Beauty Standard (OBS)
 
-**A common language for beauty services. Coming soon.**
+**A common language for beauty services.** OBS is an open ontology for describing, discovering and comparing
+beauty services across menus, software and AI agents. Website: **https://openbeautystandard.org**
 
-This repository will hold the Open Beauty Standard:
+**Status: 0.9, a public draft for comment (beta).** Not approved; open decisions are in
+[spec/ISSUES.md](spec/ISSUES.md). Comments are welcome as issues.
 
-| Part | What |
+| Path | What |
 | --- | --- |
-| Specification | OBS Core, and official extensions such as OBS Aesthetics |
-| Vocabulary and codes | every service concept with its permanent code (Balayage is `01.04.06`), its words and facets |
-| Schemas | JSON Schemas for exchanging and searching services, with an optional MCP binding |
-| Conformance | levels, fixtures and a test runner (self-tests, not certification) |
-| Reference implementation | an open-source reader for menu lines |
+| [`spec/`](spec/) | OBS Core ([obs-core-0.9.md](spec/obs-core-0.9.md)), agent interoperability, conformance, the OBS Aesthetics extension (outline), open issues |
+| [`vocabulary/`](vocabulary/) | the source: services tree (`services.yaml`), facets, expertise, occasions and salon facts (`people.yaml`), scope, and the code registry (`codes.yaml`) |
+| [`schema/`](schema/) | JSON Schemas for offerings, search requests and responses, capabilities; the MCP tool definitions |
+| [`reader/`](reader/) | the reference reader: one menu line, its heading and price, to OBS concepts and facets |
+| [`reference/`](reference/) | the reference implementation: menu lines to offerings, and the search contract |
+| [`conformance/`](conformance/) | the conformance runner (levels 1-4) and its fixtures |
+| [`fixtures/`](fixtures/) | an invented salon's menu with the reader's readings |
+| [`scripts/`](scripts/) | the code registry check, the exports (SKOS, JSON-LD, JSON, CSV) and schema generators |
+| [`codes/released/`](codes/released/) | frozen code registries of approved releases (empty until 1.0) |
 
-A public draft for comment, OBS 0.9, is being prepared. Nothing is published here yet.
+```bash
+pip install -r requirements.txt
+python scripts/codes.py check                      # the code registry: append-only, frozen releases
+python scripts/check_fixtures.py                   # the reader on the invented menu
+python conformance/run.py --mcp --reader reference # conformance self-test of the reference implementation
+python scripts/build_exports.py                    # SKOS Turtle, JSON-LD, JSON, codes; into dist/
+```
 
-OBS will be open to use, commercially or not. Proposed licences, still under review: CC BY 4.0 for the
-vocabulary and documentation, Apache 2.0 for the specification and code. No licence is granted until the
-licence files are added with the first release.
+To read a line yourself:
 
-Website: https://openbeautystandard.org (coming soon)
+```python
+import sys; sys.path.insert(0, 'reader')
+import vocabulary as v
+tax = v.load('vocabulary')
+c = v.classify_line('Partial Balayage - Long Hair', 'Color', tax=tax)
+print(c.codes(tax), c.extent, c.length)            # ['01.04.06'] partial long
+```
+
+## Licences
+
+Proposed, not yet reviewed by counsel: Apache 2.0 for the specification and code, CC BY 4.0 for the
+vocabulary and documentation. See [LICENSING.md](LICENSING.md). **No licence is granted until the licence
+files are added**; until then, please ask before reusing.
+
+## Contributing and governance
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md). The founding paper is
+*The Language of Beauty* (REVELLE Research, Whitepaper 001): https://openbeautystandard.org/whitepaper/
 
 An open industry initiative founded and maintained by [Revelle LLC](https://hellorevelle.com). © 2026 Revelle LLC.

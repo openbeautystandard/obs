@@ -1,0 +1,65 @@
+# Negative fixtures: each must be rejected, with the named check failing. Invented data only.
+# SPDX-License-Identifier: Apache-2.0
+registry:
+- id: duplicate-code
+  rows: [{code: '01', key: hair}, {code: '01', key: nails}]
+  rejects: used twice
+- id: reserved-zero
+  rows: [{code: '00', key: hair}]
+  rejects: 00 reserved
+- id: no-leading-zero
+  rows: [{code: '1.4', key: hair.color}]
+  rejects: two digits
+- id: three-digit-segment
+  rows: [{code: '001', key: hair}]
+  rejects: two digits
+- id: too-deep
+  rows: [{code: '01.04.06.01', key: hair.color.balayage}]
+  rejects: two digits
+- id: number-not-string
+  rows: [{code: 1, key: hair}]
+  rejects: two digits
+- id: active-in-reserved-range
+  about: 20-29 is reserved for OBS Wellness; nothing may be active there until that extension exists
+  rows: [{code: '20', key: hair}]
+  rejects: reserved
+- id: reassigned-after-release
+  released: [{code: '01.04.06', key: hair.color.balayage}]
+  change: {code: '01.04.06', key: hair.color.highlights}
+  rejects: never changes meaning
+- id: dropped-after-release
+  released: [{code: '01.04.06', key: hair.color.balayage}]
+  drop: '01.04.06'
+  rejects: missing now
+offerings:
+- id: code-not-in-registry
+  patch: {service_code: '01.98'}
+  rejects: L1-code-active
+- id: wrong-concept-uri
+  patch: {concept_uri: 'https://openbeautystandard.org/concepts/01.04.04'}
+  rejects: L1-concept-uri
+- id: facet-value-not-in-obs
+  patch: {facets: {extent: mini}}
+  rejects: L2-schema
+- id: extension-without-https-namespace
+  patch: {provider_extension: {namespace: 'halden-hair', code: '01', label: Signature}}
+  rejects: L2-schema
+- id: extension-three-digits
+  patch: {provider_extension: {namespace: 'https://halden-hair.example/obs', code: '001', label: Signature}}
+  rejects: L2-schema
+- id: extension-collision
+  about: the same provider uses one local code under one base code for two different offerings
+  duplicate_extension: true
+  rejects: L2-extension-unique
+- id: no-evidence
+  patch: {evidence: []}
+  rejects: L2-schema
+- id: package-claims-a-price-group
+  patch: {facets: {line: package}}
+  rejects: L3-price-group
+- id: starting-price-without-basis
+  patch: {price: {amount: 185, currency: USD}}
+  rejects: L2-schema
+- id: unclassified-with-a-code
+  patch: {classification: {status: unclassified}}
+  rejects: L3-abstain

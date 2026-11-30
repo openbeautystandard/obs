@@ -1,0 +1,14 @@
+# Halden Hair, Manhattan: an invented provider. Every name and price here is made up.
+# SPDX-License-Identifier: CC-BY-4.0
+provider_id: halden-hair.example
+source_url: https://halden-hair.example/services
+observed_at: '2026-11-30'
+lines:
+- {id: h1, heading: Color, text: "Signature Sun-Kissed Balayage", price: 185, price_type: from,
+   extension: {namespace: "https://halden-hair.example/obs", code: '01', label: "Signature Sun-Kissed Balayage"}}
+- {id: h2, heading: Color, text: "Mini Foil Brightening", price: 95, price_type: fixed}
+- {id: h3, heading: Color, text: "Root Refresh", price: 85, price_type: fixed}
+- {id: h4, heading: Haircuts, text: "Signature Cut & Blowdry", price: 75, price_type: fixed}
+- {id: h5, heading: Packages, text: "Balayage Series (3 visits)", price: 540, price_type: fixed}
+- {id: h6, heading: Waxing, text: "Chin", price: 18, price_type: fixed}
+- {id: h7, heading: Studio Rituals, text: "Oxygen Glow Ritual", price: 110, price_type: fixed}

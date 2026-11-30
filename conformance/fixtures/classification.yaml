@@ -1,0 +1,18 @@
+# Classification fixtures: what a reader must return, whatever its method (spec 8). Invented menu lines.
+# `codes` are the expected concepts (several for a combination, none for unknown); `facets` the values
+# that must be stated. A reader passes when every case agrees.
+# SPDX-License-Identifier: Apache-2.0
+cases:
+- {id: brazilian-blowout, text: Brazilian Blowout, heading: Smoothing, expect: {codes: ['01.05.01']}}
+- {id: brazilian-wax, text: Brazilian, heading: Waxing, expect: {codes: ['05.01'], facets: {area: brazilian}}}
+- {id: chin-under-waxing, text: Chin, heading: Waxing, expect: {codes: ['05.01'], facets: {area: chin}}}
+- {id: chin-no-heading, text: Chin, expect: {codes: ['05'], facets: {area: chin}}}
+- {id: volume-lash-fill, text: Volume Lash Fill, heading: Lashes, expect: {codes: ['03.01.03'], facets: {visit: fill}}}
+- {id: acrylic-fill, text: Acrylic Fill, heading: Nails, expect: {codes: ['02.03.01'], facets: {visit: fill}}}
+- {id: combination, text: Balayage & Haircut, heading: Color, expect: {codes: ['01.04.06', '01.01'], facets: {line: combo}}}
+- {id: cut-includes-styling, text: "Shampoo, Cut & Blowdry", heading: Hair, expect: {codes: ['01.01'], facets: {line: service}}}
+- {id: package, text: Signature Haircut Trio, heading: Packages, expect: {codes: ['01.01'], facets: {line: package}}}
+- {id: mens-cut, text: "Men's Haircut", heading: Haircuts, expect: {codes: ['01.01.05'], facets: {audience: men}}}
+- {id: kids-cut, text: "Kids Cut (12 & under)", heading: Haircuts, expect: {codes: ['01.01.06'], facets: {audience: kids}}}
+- {id: partial-long, text: "Partial Balayage – Long Hair", heading: Color, expect: {codes: ['01.04.06'], facets: {extent: partial, length: long}}}
+- {id: unknown, text: Oxygen Glow Ritual, heading: Studio Rituals, expect: {codes: []}}

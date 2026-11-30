@@ -1,0 +1,57 @@
+# Search cases (conformance level 4), run over the offerings read from fixtures/menus/*.yaml.
+# Every provider, menu and price is invented. `expect` names each offering that must come back and its
+# match_status; any offering not named must not come back. `error` expects an error code instead.
+# SPDX-License-Identifier: Apache-2.0
+cases:
+- id: partial-long-balayage-under-250
+  about: The whitepaper's scenario. $220 partial long fixed is exact; the $185 starting price with its extent and length unstated is uncertain; full short is excluded; the package's price isn't one visit's, so a price limit leaves it out.
+  request: {obs_version: '0.9', service_code: '01.04.06', facets: {extent: partial, length: long},
+            location: {query: 'New York, NY, US'}, price: {max: 250, currency: USD, basis: fixed}}
+  expect: {j1: exact, h1: uncertain}
+- id: no-uncertain
+  request: {obs_version: '0.9', service_code: '01.04.06', facets: {extent: partial, length: long},
+            price: {max: 250, currency: USD, basis: fixed}, include_uncertain: false}
+  expect: {j1: exact}
+- id: descendants-by-registry
+  about: Hair color and everything under it, by the registry's relationships.
+  request: {obs_version: '0.9', service_code: '01.04', include_descendants: true, price: {max: 250, currency: USD}}
+  expect: {j1: descendant, j2: descendant, j3: descendant, h1: uncertain, h2: descendant, h3: descendant}
+- id: no-descendants-unless-asked
+  request: {obs_version: '0.9', service_code: '01.04'}
+  expect: {}
+- id: audience-not-asked-is-no-filter
+  about: OBS is neutral; a facet the request doesn't ask is not a filter. An agent that wants adults asks.
+  request: {obs_version: '0.9', service_code: '01.01', include_descendants: true}
+  expect: {h4: exact, j4: descendant}
+- id: adults-when-asked
+  request: {obs_version: '0.9', service_code: '01.01', include_descendants: true, facets: {audience: any}}
+  expect: {h4: exact}
+- id: kids-when-asked
+  request: {obs_version: '0.9', service_code: '01.01', include_descendants: true, facets: {audience: kids}}
+  expect: {j4: descendant}
+- id: heading-gives-the-service
+  request: {obs_version: '0.9', service_code: '05.01', facets: {area: chin}}
+  expect: {h6: exact}
+- id: lash-fill-not-full-set
+  request: {obs_version: '0.9', service_code: '03.01.03', facets: {visit: fill}}
+  expect: {j5: exact}
+- id: other-currency
+  request: {obs_version: '0.9', service_code: '01.04.06', price: {max: 250, currency: EUR}}
+  expect: {}
+- id: unsupported-facet-ignored
+  about: Balayage has no area; the facet is reported, not matched. With no price limit and no line asked, the package comes back too (its extent unstated).
+  request: {obs_version: '0.9', service_code: '01.04.06', facets: {extent: partial, area: chin}}
+  expect: {j1: exact, h1: uncertain, h5: uncertain}
+  unsupported_facets: [area]
+- id: single-visits-when-asked
+  request: {obs_version: '0.9', service_code: '01.04.06', facets: {extent: partial, line: service}}
+  expect: {j1: exact, h1: uncertain}
+- id: unknown-code
+  request: {obs_version: '0.9', service_code: '01.99'}
+  error: unknown_code
+- id: unsupported-version
+  request: {obs_version: '2.0', service_code: '01.04.06'}
+  error: unsupported_version
+- id: invalid-facet-value
+  request: {obs_version: '0.9', service_code: '01.04.06', facets: {extent: mini}}
+  error: invalid_facet
