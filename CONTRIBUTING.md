@@ -1,6 +1,6 @@
 # Contribute
 
-**Draft.** Open an issue to propose a word, a concept, a correction or a mapping; pull requests follow review.
+**Draft.** Contributions go through the public repository, [openbeautystandard/obs](https://github.com/openbeautystandard/obs): open an issue to propose a word, a concept, a correction or a mapping; pull requests follow review.
 
 Anyone can propose:
 
