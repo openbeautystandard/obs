@@ -10,3 +10,4 @@ lines:
 - {id: j4, heading: Haircuts, text: "Kids Cut (12 & under)", price: 35, price_type: fixed}
 - {id: j5, heading: Lashes, text: "Volume 2 Week Fill", price: 90, price_type: fixed}
 - {id: j6, heading: Nails, text: "Gel-X Full Set", price: 100, price_type: fixed}
+- {id: j7, heading: Color, text: "Color Correction", price: 300, price_type: from}

@@ -11,6 +11,7 @@ SPDX-License-Identifier: Apache-2.0
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 from typing import Any, Iterable, Optional
@@ -131,89 +132,147 @@ def _error(code: str, message: str, **extra: Any) -> dict[str, Any]:
     return {'obs_version': OBS_VERSION, 'error': {'code': code, 'message': message, **extra}}
 
 
-def search(reg: Registry, request: dict[str, Any], offerings: Iterable[dict[str, Any]]) -> dict[str, Any]:
-    """The search contract (spec 12): match by code (and, if asked, descendants), then facets, then price.
+RELATIONS = ('exact', 'narrower', 'broader', 'sibling', 'same_category')
+EXPAND = {'exact': ('exact',), 'narrower': ('exact', 'narrower'),
+          'nearby': ('exact', 'narrower', 'broader', 'sibling'),
+          'category': ('exact', 'narrower', 'broader', 'sibling', 'same_category')}
+DISTANCE = {'exact': 0, 'narrower': 1, 'broader': 1, 'sibling': 2, 'same_category': 3}
+CODE_SHAPE = re.compile(r'^\d{2}(\.\d{2}){0,2}$')
 
-    exact       the code (or a provider extension under it), every asked facet stated and equal, the price
-                within the limit on the asked basis
-    descendant  as exact, for a concept under the asked one (include_descendants)
-    uncertain   nothing contradicts the request, but something it asks isn't known: a facet the line
-                doesn't state, or a starting price at or under the limit
-    excluded    anything that contradicts it: another facet value, a package, a kids' price, a higher price,
-                another currency, a price that isn't one visit's
-    """
-    if request.get('obs_version') not in SUPPORTED:
-        return _error('unsupported_version', f"OBS {request.get('obs_version')} is not supported", supported_versions=list(SUPPORTED))
-    code = request.get('service_code', '')
+
+def relation(reg: Registry, asked: str, offered: str) -> Optional[str]:
+    """How an offered concept relates to the asked one, by the registry (never by the digits)."""
+    a, o = reg.key(asked), reg.key(offered)
+    if not a or not o:
+        return None
+    if a == o:
+        return 'exact'
+    if reg.tax.is_under(o, a):
+        return 'narrower'
+    if reg.tax.is_under(a, o):
+        return 'broader'
+    if reg.tax.terms[a].parent and reg.tax.terms[a].parent == reg.tax.terms[o].parent:
+        return 'sibling'
+    if reg.tax.terms[a].category == reg.tax.terms[o].category:
+        return 'same_category'
+    return None
+
+
+def resolve(reg: Registry, code: str, notes: list[str]) -> Optional[str]:
+    """Tolerant: a retired code answers as its replacement; an unknown one as its nearest known parent."""
     if code in reg.deprecated:
-        return _error('deprecated_code', f'{code} is deprecated', replaced_by=reg.deprecated[code])
-    if not reg.key(code):
-        return _error('unknown_code', f'{code} is not in registry {reg.release}')
-    asked = request.get('facets') or {}
-    for f, v in asked.items():
-        if f not in reg.tax.facets or v not in reg.tax.facets[f].values:
-            return _error('invalid_facet', f'{f}: {v} is not an OBS facet value')
-    means = reg.facets_for(code)
+        rep = reg.deprecated[code]
+        if rep:
+            notes.append(f"{code} is retired; answered as {rep[0]}" + (f" (also replaced by {', '.join(rep[1:])})" if rep[1:] else ''))
+            return rep[0]
+    if reg.key(code):
+        return code
+    parts = code.split('.')
+    while len(parts) > 1:
+        parts.pop()
+        if reg.key('.'.join(parts)):
+            notes.append(f"{code} isn't in this registry; answered as {'.'.join(parts)}")
+            return '.'.join(parts)
+    notes.append(f"{code} isn't in this registry")
+    return None
+
+
+def search(reg: Registry, request: dict[str, Any], offerings: Iterable[dict[str, Any]]) -> dict[str, Any]:
+    """The search contract (agent spec): tolerant in what it accepts, labelled in what it returns.
+
+    Every result says how its concept relates to the asked one (`relation`: exact, narrower, broader, sibling,
+    same_category) and how well it fits the asked facets and price (`fit`: full or partial). The client decides
+    what to show. `expand` sets how far to look: exact, narrower, nearby (the default: exact, narrower, broader,
+    sibling) or category. Unknown fields, versions, codes and facet values never fail a request: they are
+    ignored or answered as best as possible, with a note. Only a request with no usable code is an error.
+    """
+    if not isinstance(request, dict) or not isinstance(request.get('service_code'), str) \
+            or not CODE_SHAPE.match(request['service_code']):
+        return _error('invalid_request', 'a request needs a service_code like "01.04.06"')
+    notes: list[str] = []
+    v = str(request.get('obs_version') or OBS_VERSION)
+    if v.split('.')[:2] != OBS_VERSION.split('.')[:2]:
+        notes.append(f'request says OBS {v}; answered as OBS {OBS_VERSION}')
+    code = resolve(reg, request['service_code'], notes)
+    asked: dict[str, str] = {}
+    for f, val in (request.get('facets') or {}).items():
+        if f in reg.tax.facets and isinstance(val, str) and val in reg.tax.facets[f].values:
+            asked[f] = val
+        else:
+            notes.append(f'ignored facet {f}: {val}')
+    expand = request.get('expand')
+    if expand is None:
+        legacy = request.get('include_descendants')                     # 0.9.0's switch, still understood
+        expand = 'nearby' if legacy is None else ('narrower' if legacy else 'exact')
+    if expand not in EXPAND:
+        notes.append(f'expand {expand!r} not known; used nearby')
+        expand = 'nearby'
+    means = reg.facets_for(code) if code else set()
     unsupported = sorted(f for f in asked if f in COMPARED and f not in means)
     price = request.get('price') or {}
-    want_basis = price.get('basis', 'fixed')
     results = []
-    for o in offerings:
-        status, notes = _match(reg, code, request, asked, unsupported, price, want_basis, o)
-        if status and (status != 'uncertain' or request.get('include_uncertain', True)):
-            results.append({**o, 'match_status': status, 'match_notes': notes})
-    order = {'exact': 0, 'descendant': 1, 'uncertain': 2}
-    results.sort(key=lambda r: (order[r['match_status']], (r.get('price') or {}).get('amount', 0)))
+    for o in offerings if code else []:
+        r = _match(reg, code, asked, unsupported, price, EXPAND[expand], o)
+        if r and (r['fit'] == 'full' or request.get('include_uncertain', True)):
+            results.append({**o, **r})
+    results.sort(key=lambda x: (DISTANCE[x['relation']], x['fit'] != 'full', (x.get('price') or {}).get('amount', 0)))
     size = (request.get('page') or {}).get('size', 20)
     start = int((request.get('page') or {}).get('cursor') or 0)
-    page = results[start:start + size]
     nxt = str(start + size) if start + size < len(results) else None
-    return {'obs_version': OBS_VERSION, 'registry_release': reg.release, 'results': page,
-            'unsupported_facets': unsupported, 'next_cursor': nxt, 'availability': 'not_included'}
+    return {'obs_version': OBS_VERSION, 'registry_release': reg.release, 'answered_as': code, 'expand': expand,
+            'results': results[start:start + size], 'unsupported_facets': unsupported, 'notes': notes,
+            'next_cursor': nxt, 'availability': 'not_included'}
 
 
-def _match(reg: Registry, code: str, request: dict[str, Any], asked: dict[str, str], unsupported: list[str],
-           price: dict[str, Any], want_basis: str, o: dict[str, Any]) -> tuple[Optional[str], list[str]]:
-    notes: list[str] = []
+def _match(reg: Registry, code: str, asked: dict[str, str], unsupported: list[str], price: dict[str, Any],
+           allowed: tuple[str, ...], o: dict[str, Any]) -> Optional[dict[str, Any]]:
     oc = o.get('service_code')
     if (o.get('classification') or {}).get('status') != 'placed' or not oc:
-        return None, []
-    if oc == code:
-        status = 'exact'
-    elif request.get('include_descendants') and reg.is_under(oc, code):
-        status = 'descendant'
-    else:
-        return None, []
+        return None
+    rel = relation(reg, code, oc)
+    if rel not in allowed:
+        return None
+    notes: list[str] = []
+    partial = False
     f = o.get('facets') or {}
-    # a price limit is a single visit's price unless the request asks for another kind of line
-    if price and 'line' not in asked and f.get('line', 'service') != 'service':
-        return None, []
+    strict = rel in ('exact', 'narrower')
     for name, want in asked.items():
         if name in unsupported:
+            continue
+        if name in COMPARED and name not in reg.facets_for(oc):
             continue
         have = f.get(name, 'service' if name == 'line' else reg.default(name))
         if have == want:
             continue
         if have == reg.default(name) and name in COMPARED:
             notes.append(f'{name} not stated')
-            status = 'uncertain'
-            continue
-        return None, []
+            partial = True
+        elif strict:
+            return None                     # the same service, but not the variant asked for
+        else:
+            notes.append(f'{name}: {have}, not {want}')
+            partial = True
     if price:
         p = o.get('price')
+        if 'line' not in asked and f.get('line', 'service') != 'service':
+            return None                     # a price limit is one visit's price unless another line is asked
         if not p:
             notes.append('no price')
-            status = 'uncertain'
-        elif p['currency'] != price['currency']:
-            return None, []
-        elif p['basis'] not in ('fixed', 'from', 'range', 'unstated'):
-            return None, []
+            partial = True
+        elif p.get('currency') != price.get('currency'):
+            return None
+        elif p.get('basis') not in ('fixed', 'from', 'range', 'unstated'):
+            return None
         elif 'max' in price:
             if p['amount'] > price['max']:
-                return None, []
-            if p['basis'] != want_basis:
+                return None
+            if p['basis'] != price.get('basis', 'fixed'):
                 notes.append(f"a {p['basis']} price: {p['amount']} is the lowest, not the price")
-                status = 'uncertain'
+                partial = True
+    if rel not in ('exact', 'narrower'):
+        notes.append(f'{rel}: {reg.tax.terms[reg.key(oc)].label} ({oc}), not {reg.tax.terms[reg.key(code)].label} ({code})')
     if o.get('provider_extension'):
         notes.append(f"provider extension {o['provider_extension']['code']} under {oc}")
-    return status, notes
+    fit = 'partial' if partial else 'full'
+    legacy = {'exact': 'exact', 'narrower': 'descendant'}.get(rel, 'related') if fit == 'full' or rel not in ('exact', 'narrower') else 'uncertain'
+    return {'relation': rel, 'fit': fit, 'match_status': legacy, 'match_notes': notes}

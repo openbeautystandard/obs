@@ -38,9 +38,6 @@ offerings:
 - id: wrong-concept-uri
   patch: {concept_uri: 'https://openbeautystandard.org/concepts/01.04.04'}
   rejects: L1-concept-uri
-- id: facet-value-not-in-obs
-  patch: {facets: {extent: mini}}
-  rejects: L2-schema
 - id: extension-without-https-namespace
   patch: {provider_extension: {namespace: 'halden-hair', code: '01', label: Signature}}
   rejects: L2-schema
@@ -53,13 +50,14 @@ offerings:
   rejects: L2-extension-unique
 - id: no-evidence
   patch: {evidence: []}
-  rejects: L2-schema
+  rejects: L3-evidence
 - id: package-claims-a-price-group
   patch: {facets: {line: package}}
   rejects: L3-price-group
-- id: starting-price-without-basis
+- id: price-without-basis-claims-a-group
+  about: a price whose basis isn't stated is unstated, so it has no price group; claiming one is wrong
   patch: {price: {amount: 185, currency: USD}}
-  rejects: L2-schema
+  rejects: L3-price-group
 - id: unclassified-with-a-code
   patch: {classification: {status: unclassified}}
   rejects: L3-abstain

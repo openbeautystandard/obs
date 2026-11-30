@@ -16,7 +16,8 @@ beauty services across menus, software and AI agents. Website: **https://openbea
 | [`conformance/`](conformance/) | the conformance runner (levels 1-4) and its fixtures |
 | [`fixtures/`](fixtures/) | an invented salon's menu with the reader's readings |
 | [`scripts/`](scripts/) | the code registry check, the exports (SKOS, JSON-LD, JSON, CSV) and schema generators |
-| [`codes/released/`](codes/released/) | frozen code registries of approved releases (empty until 1.0) |
+| [`codes/released/`](codes/released/) | the frozen code registry of each release since 0.9.1: CI fails if a released code changes or goes |
+| [`releases/`](releases/) | every release as it was cut: its specification, schemas and downloads; never rewritten |
 
 ```bash
 pip install -r requirements.txt

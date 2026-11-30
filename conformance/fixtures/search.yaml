@@ -1,57 +1,74 @@
-# Search cases (conformance level 4), run over the offerings read from fixtures/menus/*.yaml.
-# Every provider, menu and price is invented. `expect` names each offering that must come back and its
-# match_status; any offering not named must not come back. `error` expects an error code instead.
+# Search cases, run over the offerings read from fixtures/menus/*.yaml. Every provider, menu and price is
+# invented. `expect` names each offering that must come back with its relation (or relation/fit); any other
+# offering must not come back. `notes` are words some note must contain. `error` expects an error instead.
 # SPDX-License-Identifier: Apache-2.0
 cases:
 - id: partial-long-balayage-under-250
-  about: The whitepaper's scenario. $220 partial long fixed is exact; the $185 starting price with its extent and length unstated is uncertain; full short is excluded; the package's price isn't one visit's, so a price limit leaves it out.
+  about: The whitepaper's scenario, nearby (the default). $220 partial long fixed balayage is exact and fits; the $185 starting price with extent and length unstated is exact but a partial fit; full short balayage contradicts the variant and isn't returned; other color services under $250 come back as siblings, labelled, for the client to show or not.
   request: {obs_version: '0.9', service_code: '01.04.06', facets: {extent: partial, length: long},
             location: {query: 'New York, NY, US'}, price: {max: 250, currency: USD, basis: fixed}}
-  expect: {j1: exact, h1: uncertain}
-- id: no-uncertain
-  request: {obs_version: '0.9', service_code: '01.04.06', facets: {extent: partial, length: long},
+  expect: {j1: exact/full, h1: exact/partial, j3: sibling/partial, h2: sibling/partial, h3: sibling/partial}
+- id: exact-only
+  request: {service_code: '01.04.06', facets: {extent: partial, length: long}, expand: exact,
+            price: {max: 250, currency: USD, basis: fixed}}
+  expect: {j1: exact/full, h1: exact/partial}
+- id: exact-only-full-fit
+  request: {service_code: '01.04.06', facets: {extent: partial, length: long}, expand: exact,
             price: {max: 250, currency: USD, basis: fixed}, include_uncertain: false}
-  expect: {j1: exact}
-- id: descendants-by-registry
+  expect: {j1: exact/full}
+- id: not-on-the-menu-siblings-instead
+  about: Vivid color is on no menu. Nearby returns every hair color service as a sibling (Color correction among them); the client decides what to say ("doesn't list vivid color; offers color correction and 6 other color services").
+  request: {service_code: '01.04.11'}
+  expect: {j1: sibling, j2: sibling, j3: sibling, j7: sibling, h1: sibling, h2: sibling, h3: sibling, h5: sibling}
+- id: whole-category
+  request: {service_code: '01.04.11', expand: category}
+  expect: {j1: sibling, j2: sibling, j3: sibling, j7: sibling, h1: sibling, h2: sibling, h3: sibling, h5: sibling,
+           h4: same_category, j4: same_category}
+- id: narrower-by-registry
   about: Hair color and everything under it, by the registry's relationships.
+  request: {service_code: '01.04', expand: narrower, price: {max: 250, currency: USD}}
+  expect: {j1: narrower, j2: narrower, j3: narrower, h1: narrower, h2: narrower, h3: narrower}
+- id: legacy-include-descendants
+  about: 0.9.0's include_descendants still works (true reads as expand narrower).
   request: {obs_version: '0.9', service_code: '01.04', include_descendants: true, price: {max: 250, currency: USD}}
-  expect: {j1: descendant, j2: descendant, j3: descendant, h1: uncertain, h2: descendant, h3: descendant}
-- id: no-descendants-unless-asked
-  request: {obs_version: '0.9', service_code: '01.04'}
-  expect: {}
+  expect: {j1: narrower, j2: narrower, j3: narrower, h1: narrower, h2: narrower, h3: narrower}
 - id: audience-not-asked-is-no-filter
-  about: OBS is neutral; a facet the request doesn't ask is not a filter. An agent that wants adults asks.
-  request: {obs_version: '0.9', service_code: '01.01', include_descendants: true}
-  expect: {h4: exact, j4: descendant}
+  request: {service_code: '01.01', expand: narrower}
+  expect: {h4: exact, j4: narrower}
 - id: adults-when-asked
-  request: {obs_version: '0.9', service_code: '01.01', include_descendants: true, facets: {audience: any}}
+  request: {service_code: '01.01', expand: narrower, facets: {audience: any}}
   expect: {h4: exact}
-- id: kids-when-asked
-  request: {obs_version: '0.9', service_code: '01.01', include_descendants: true, facets: {audience: kids}}
-  expect: {j4: descendant}
 - id: heading-gives-the-service
-  request: {obs_version: '0.9', service_code: '05.01', facets: {area: chin}}
+  request: {service_code: '05.01', facets: {area: chin}, expand: exact}
   expect: {h6: exact}
 - id: lash-fill-not-full-set
-  request: {obs_version: '0.9', service_code: '03.01.03', facets: {visit: fill}}
+  request: {service_code: '03.01.03', facets: {visit: fill}, expand: exact}
   expect: {j5: exact}
 - id: other-currency
-  request: {obs_version: '0.9', service_code: '01.04.06', price: {max: 250, currency: EUR}}
+  request: {service_code: '01.04.06', price: {max: 250, currency: EUR}}
   expect: {}
 - id: unsupported-facet-ignored
-  about: Balayage has no area; the facet is reported, not matched. With no price limit and no line asked, the package comes back too (its extent unstated).
-  request: {obs_version: '0.9', service_code: '01.04.06', facets: {extent: partial, area: chin}}
-  expect: {j1: exact, h1: uncertain, h5: uncertain}
+  request: {service_code: '01.04.06', facets: {extent: partial, area: chin}, expand: exact}
+  expect: {j1: exact, h1: exact, h5: exact}
   unsupported_facets: [area]
-- id: single-visits-when-asked
-  request: {obs_version: '0.9', service_code: '01.04.06', facets: {extent: partial, line: service}}
-  expect: {j1: exact, h1: uncertain}
-- id: unknown-code
-  request: {obs_version: '0.9', service_code: '01.99'}
-  error: unknown_code
-- id: unsupported-version
-  request: {obs_version: '2.0', service_code: '01.04.06'}
-  error: unsupported_version
-- id: invalid-facet-value
-  request: {obs_version: '0.9', service_code: '01.04.06', facets: {extent: mini}}
-  error: invalid_facet
+- id: unknown-code-answers-as-parent
+  about: Tolerant. A code this registry doesn't know answers as its nearest known parent, with a note.
+  request: {service_code: '01.04.99', expand: narrower}
+  expect: {j1: narrower, j2: narrower, j3: narrower, j7: narrower, h1: narrower, h2: narrower, h3: narrower, h5: narrower}
+  notes: ["01.04.99 isn't in this registry; answered as 01.04"]
+- id: another-version-is-answered
+  about: Tolerant. A request from a newer or older version is answered, with a note.
+  request: {obs_version: '2.0', service_code: '03.01.03', facets: {visit: fill}, expand: exact}
+  expect: {j5: exact}
+  notes: ['request says OBS 2.0']
+- id: unknown-facet-value-ignored
+  about: Tolerant. A facet value this version doesn't know is ignored, with a note.
+  request: {service_code: '03.01.03', facets: {visit: fill, sparkle: lots, extent: mini}, expand: exact}
+  expect: {j5: exact}
+  notes: ['ignored facet sparkle', 'ignored facet extent: mini']
+- id: unknown-fields-ignored
+  request: {service_code: '03.01.03', facets: {visit: fill}, expand: exact, future_field: {anything: true}}
+  expect: {j5: exact}
+- id: no-usable-code
+  request: {facets: {visit: fill}}
+  error: invalid_request

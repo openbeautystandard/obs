@@ -72,6 +72,8 @@ menu, and which comparisons it chooses to show, are its own decisions.
 10. Scope is explicit (section 1).
 11. Standardise the result, not the method: any way of reading menus conforms if its output does (section 8).
 12. Neutral about business models: OBS never decides which markets, prices or professionals deserve comparison.
+13. Tolerant by design: OBS only adds; anything a receiver doesn't know is ignored, never refused; a code never
+    changes meaning (section 11).
 
 ## 3. Identifiers: keys and OBS Codes
 
@@ -90,8 +92,9 @@ short, language-neutral and the same in every system, while each business keeps 
 - `00` is reserved at every level; segments are `01`-`99`. A parent is its own shorter code, never padded.
   A service with no techniques has a two-level code; no level is invented to fill a slot.
 - 1.0 has at most three levels. The largest branch today has 14 children of 99.
-- The registry (`codes.yaml`) is append-only. A published code MUST NOT be reassigned, reused or removed, and
-  MUST NOT change meaning. A retired concept keeps its row, `status: deprecated`, and its `replaced_by` codes
+- The registry (`codes.yaml`) is append-only, and **frozen release by release since 0.9.1**: every release's
+  registry is kept in `codes/released/`, and the checks fail if a later registry changes or drops any code in
+  it. A released code MUST NOT be reassigned, reused or removed, and MUST NOT change meaning. A retired concept keeps its row, `status: deprecated`, and its `replaced_by` codes
   (several for a split; a split never silently points at one narrower concept).
 - A new concept gets the next number under its parent that has never been used, never one derived from
   alphabetical order or a list position.
@@ -294,24 +297,39 @@ menu text yet. The search contract and its optional MCP binding are in the [agen
 
 ## 10. Conformance
 
-An implementation declares the Core release and the extensions it implements, each with its release:
+Conformance is a **self-check, not a gate**. The runner ([conformance.md](conformance.md)) reports what an
+implementation supports, from using codes (identification), through facets and extensions, evidence and
+pricing, to answering searches, and an implementation may support as much or as little as is useful to it.
+An implementation declares the Core release and extensions it implements, each with its release:
 
 ```json
-{"obs_core": "0.9.0", "extensions": {"aesthetics": "0.1.0"}}
+{"obs_core": "0.9.1", "extensions": {"aesthetics": "0.1.0"}}
 ```
 
-Conformance is by cumulative level, per module,, defined with its tests in [conformance.md](conformance.md): Level 1
-identification, Level 2 structured services, Level 3 evidence and pricing, Level 4 agent interoperability.
-Conformance doesn't require REVELLE's reader; a reader built with rules or with a model may conform. A
-passing run is a self-test, not a certification.
+Conformance doesn't require REVELLE's reader or any REVELLE service; a reader built with rules or with a
+model is checked on its results. There is no certification.
 
-## 11. Versions
+## 11. Versions: OBS only adds
 
-Proposed (semantic versioning): a patch corrects without changing meaning; a minor release adds words or
-concepts compatibly; a major release may remove or change meaning. Because a new word can change a
-reader's output, every release notes changes in classification even when nothing else changes. The
-ontology version (a hash of the files and the reader) is recorded with every stored reading; the reader's
-own version is kept apart and its compatibility stated.
+Versions are kept relaxed so that software built against one release keeps working with the next, and the
+other way round.
+
+- **Nothing is renamed or removed.** New releases add codes, words, facet values, fields and relations. A
+  concept that has to go is retired, keeps its code, and points to what replaced it; a request using it is
+  answered as the replacement.
+- **Ignore what you don't know.** A receiver skips any field, value or code it doesn't recognise and carries
+  on; an unknown code is read as its nearest known parent.
+- **A code never changes meaning.** The one firm rule, and what makes the rest safe. Released registries are
+  kept in `codes/released/` (since 0.9.1), and the checks fail if a later registry changes or drops a code.
+- **The number tells you what's new, not what breaks.** 0.9.x are the public drafts for comment; 1.0 is the
+  first approved release; after it, 1.x releases keep adding the same way. A break would need a 2.0 served
+  beside 1.x, and OBS is designed never to need one.
+
+| Number | Example | What it is |
+| --- | --- | --- |
+| Release | `0.9.1` | a published set of changes: archived at `/specification/<version>/` and `/downloads/<version>/`, tagged `v<version>`, never rewritten |
+| `obs_version` | `"0.9"` | informational, in requests and responses; any value is accepted |
+| Ontology | `d5836a549d02` | a hash of the vocabulary files and the reader, recorded with each reading, so a reading can be repeated |
 
 ## 12. Governance and licences
 

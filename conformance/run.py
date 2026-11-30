@@ -100,10 +100,15 @@ def offering_failures(reg: ref.Registry, offerings: list[dict[str, Any]], warn: 
         if status in ('unclassified', 'out_of_scope') and (code or o.get('price_group')):
             fail('L3-abstain', f'{oid}: {status} but has a code or a price group')
         price = o.get('price')
-        if price and 'basis' in price:
+        if price:
             want = ref.price_group(reg, o)
             if o.get('price_group') != want:
                 fail('L3-price-group', f"{oid}: price_group {o.get('price_group')!r}, the rule gives {want!r}")
+        if not o.get('evidence'):
+            fail('L3-evidence', f'{oid}: no evidence')
+        for f_, v_ in facets.items():
+            if f_ in reg.tax.facets and v_ not in reg.tax.facets[f_].values:
+                warn.append(f'{oid}: {f_}: {v_} is not a known value; readers will ignore it')
         for ev in o.get('evidence') or []:
             if ev.get('scope') == 'professional' and not ev.get('professional_id'):
                 fail('L3-evidence', f'{oid}: a professional-scope claim names no professional')
@@ -197,10 +202,12 @@ def search_tests(r: Report, search: Callable[[dict[str, Any], list[dict[str, Any
             got = (resp.get('error') or {}).get('code')
             r.add(4, tid, got == case['error'], f"error {got!r}, expected {case['error']!r}")
             continue
-        got = {x['offering_id']: x['match_status'] for x in resp.get('results') or []}
         want = case.get('expect') or {}
-        ok = got == want and sorted(resp.get('unsupported_facets') or []) == sorted(case.get('unsupported_facets') or [])
-        r.add(4, tid, ok, '' if ok else f'got {got}, expected {want}')
+        got = {x['offering_id']: (x.get('relation', '') + '/' + x.get('fit', '') if '/' in str(next(iter(want.values()), '')) else x.get('relation'))
+               for x in resp.get('results') or []}
+        missing = [n for n in case.get('notes') or [] if not any(n in x for x in resp.get('notes') or [])]
+        ok = got == want and sorted(resp.get('unsupported_facets') or []) == sorted(case.get('unsupported_facets') or []) and not missing
+        r.add(4, tid, ok, '' if ok else f'got {got}, expected {want}' + (f'; notes missing {missing}' if missing else ''))
     if mcp:
         from jsonschema import Draft202012Validator
         tools = {t['name']: t for t in json.loads((OBS / 'schema' / 'mcp-tools.json').read_text())['tools']}

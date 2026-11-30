@@ -1,13 +1,14 @@
 # OBS Conformance 0.9, public draft
 
-**Status: draft, not approved, 30 November 2026.** Profiles, their requirements and their tests. The test
-runner is `conformance/run.py`; its fixtures are invented data. A passing run is a **self-test**: there is no
-certification program and no "OBS certified" mark. Any future mark needs a published usage policy and
-trademark clearance first.
+**Status: public draft for comment (0.9), 30 November 2026.** A **self-check, not a gate**: the runner
+(`conformance/run.py`, invented fixtures) tells an implementation what it supports and where it differs from
+OBS, so it can say so plainly. Supporting level 1 alone, attaching codes to services, is already useful. There
+is no certification and no "OBS certified" mark; a future mark would need a published policy and trademark
+clearance first.
 
-## Profiles
+## What it reports
 
-Cumulative: each level includes the ones below. Identifiers: `obs-0.9-l1` ... `obs-0.9-l4`. Levels apply per
+Four levels, each building on the one below; implement as far as is useful. Identifiers: `obs-0.9-l1` ... `obs-0.9-l4`. Levels apply per
 module: an implementation of OBS Core and the Aesthetics extension declares both
 (`{"obs_core": "0.9.0", "extensions": {"aesthetics": "0.1.0"}}`) and passes each one's tests at the level it
 claims. A platform that doesn't declare an extension is never tested on its codes.
@@ -41,7 +42,7 @@ maps its services by hand doesn't need a reader at all.
 | `L3-abstain`, `L3-price-group`, `L3-evidence` | 3 | abstentions carry no code or group; every price group is the rule's; a professional's claim names the professional |
 | `L*-rejects-*` | 1-3 | each check rejects its negative fixture (a code not in the registry, a wrong address, a facet value OBS doesn't have, an extension without an https namespace or with three digits, two offerings on one extension, no evidence, a package with a price group, a price without a basis, an unclassified line with a code) |
 | `R-*` | with `--reader` | each classification fixture read as expected: Brazilian Blowout is smoothing, never a wax; Chin under Waxing is a chin wax; a combination is two concepts; an unknown line is unknown |
-| `L4-search-*` | 4 | each case in `fixtures/search.yaml` gives exactly the expected offerings and statuses, or the expected error |
+| `L4-search-*` | 4 | each case in `fixtures/search.yaml` gives the expected offerings with their relation (and fit), the expected notes, or, for a request with no usable code, an error; tolerance cases check that unknown codes, versions, facets and fields are answered, not refused |
 | `L4-mcp-binding` | 4 (`--mcp`) | the tool definitions are valid and a response validates against `obs_search_services`' output schema |
 
 ## A compatibility statement
