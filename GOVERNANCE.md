@@ -17,6 +17,14 @@ to evaluate a more broadly representative stewardship model.
 - Breaking or significant changes go through a written proposal and a public comment period first.
 - Maintainers don't give Revelle LLC's own needs special weight in what a concept means.
 
+## The working group
+
+Before 1.0 we're forming an industry working group: working stylists, nail techs, estheticians, lash
+artists and injectors; salon owners; booking-software engineers; standards and AI-integration specialists.
+Its feedback and the decisions taken will be published in the
+[repository](https://github.com/openbeautystandard/obs). To take part, write to
+[support@hellorevelle.com](mailto:support@hellorevelle.com).
+
 ## What we don't claim
 
 No other organisation has adopted, endorsed or joined OBS yet. This page will say so when one does, and
