@@ -12,7 +12,7 @@ line:
     package: {label: Package or series, words: [package, packages, series, bundle, trio, trios, pre-paid, prepaid, punch card, sessions of, pack of, 3 pack, 3pk, 4 pack, 5 pack, 6 pack, 3 pk, 4 pk, 6 pk, pk]}
     membership: {label: Membership, words: [membership, memberships, monthly membership, member pricing, subscription]}
     consultation: {label: Consultation, words: [consultation, consult, consults, consultations, assessment, evaluation, skin analysis]}
-    product: {label: Product sold, words: [serum, serums, towels, pads, kit, kits, shampoo bottle, conditioner bottle, product, products, retail, take home]}
+    product: {label: Product sold, words: [serum, serums, pads, kit, kits, shampoo bottle, conditioner bottle, product, products, retail, take home]}
     gift_card: {label: Gift card, words: [gift card, gift cards, gift certificate, e-gift]}
     fee: {label: Fee or deposit, words: [deposit, fee, cancellation, no show, no-show, travel fee, late fee, booking fee]}
     class: {label: Class or training, words: [class, course, training, certification, workshop, education, academy]}
@@ -21,7 +21,7 @@ visit:
   default: full
   values:
     full: {label: Full service, words: [full set, new set, full application, install, installation]}
-    fill: {label: Fill or maintenance, words: [fill, fills, refill, refills, fill-in, rebalance, maintenance, touch up, touch-up, touchup, retouch, retwist, move up, move-up, tighten, tightening]}
+    fill: {label: Fill or maintenance, words: [fill, fills, refill, refills, fill-in, rebalance, maintenance, touch up, touch-up, touchup, retouch, retwist, move up, move-up, tighten]}
     removal: {label: Removal, words: [removal, remove, soak off, soak-off, take down, takedown, take off, take-out]}
     repair: {label: Repair, words: [repair, fix, nail fix, broken nail, single nail]}
     trial: {label: Trial, words: [trial, preview, test run]}
@@ -70,14 +70,16 @@ area:
     brows: {label: Brows, words: [brow, brows, eyebrow, eyebrows]}
     lip: {label: Lip, words: [lip, lips, upper lip, lower lip]}
     chin: {label: Chin, words: [chin, chin and neck, chin & neck]}
-    face: {label: Full face, words: [full face, face, sideburns, side burns, cheeks, cheek, nose, ears, ear, forehead, hairline, jawline, jaw, neck, face and neck, face & neck, nostrils]}
+    face: {label: Full face, words: [full face, face, sideburns, side burns, cheeks, cheek, nose, ears, ear, forehead, hairline, jawline, jaw, nostrils, crow's feet, crows feet, under eye, under-eye]}
+    neck: {label: Neck, words: [neck, front of neck, back of neck, nape, front neck, back neck, decollete, décolleté, decolletage]}
     underarms: {label: Underarms, words: [underarm, underarms, under arm, under arms, armpit, armpits]}
     arms: {label: Arms, words: [arm, arms, full arm, full arms, half arm, half arms, forearm, forearms, hands, hand, fingers, shoulders, shoulder]}
     legs: {label: Legs, words: [leg, legs, full leg, full legs, half leg, half legs, lower leg, lower legs, upper leg, upper legs, thigh, thighs, inner thigh, toes, toe, feet, foot, knees]}
     bikini: {label: Bikini, words: [bikini, bikini line, extended bikini, full bikini]}
-    brazilian: {label: Brazilian, words: [brazilian, brazillian, butt strip, buttocks, butt, glutes]}
+    brazilian: {label: Brazilian, words: [brazilian, brazillian, bikini brazilian, brazilian bikini, butt strip, buttocks, butt, glutes]}
     back: {label: Back, words: [back, full back, lower back, upper back, mid back]}
     chest: {label: Chest and stomach, words: [chest, chest strip, stomach, stomach strip, abdomen, belly, happy trail, nipples, nipple, areola]}
+    multiple: {label: Two areas or more, about: "Set by the reader when a line names two areas or more (Face + Neck, Bikini & Underarm); never compared with one area."}
     body: {label: Full body, words: [full body, body]}
 level:
   label: Professional's level

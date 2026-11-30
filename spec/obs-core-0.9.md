@@ -30,18 +30,23 @@ comparison, the search contract) and adds its own concepts, facets and tests.
 | --- | --- | --- |
 | `01`-`07` | **OBS Core**: hair, nails, lashes, brows, hair removal, skin & body, makeup | defined |
 | `08`-`19` | **OBS Aesthetics** (official extension): medical aesthetics and med spas. `08` Injectables is defined; `09`-`19` are held for it (advanced aesthetic treatments) | `08` defined; extension outlined ([extensions/aesthetics.md](extensions/aesthetics.md)) |
-| `20`-`29` | **OBS Wellness** (future extension) | reserved |
-| `30`-`89` | future industry categories | reserved |
+| `20`-`29` | **OBS Wellness** (draft extension): `20` Massage & bodywork, `21` Spa & thermal | defined, draft |
+| `30`-`34` | **OBS Permanent Makeup & Piercing** (draft extension): `30` Permanent makeup (and tattoo removal), `31` Piercing & jewelry | defined, draft |
+| `35`-`39` | **OBS Beauty-Adjacent** (draft extension): `35` Smile (teeth whitening, tooth gems), `36` Image & color consulting | defined, draft |
+| `40`-`89` | future industry categories | reserved |
 | `90`-`99` | special-purpose use | reserved |
-| | surgery and unrelated medical treatments | outside OBS |
+| | surgery, medicine, dentistry, mental health, fitness and other services that aren't beauty | outside OBS |
 
 These allocations are proposed, not final (issue OBS-30). A service both a salon and a med spa offer keeps
 its Core code whoever provides it: a facial is `06.01` and laser hair removal is under `05` in either
 place. Men's, women's, kids' and seniors' services within a defined category are fully in scope (a men's cut
-is a haircut for men). Barbering, massage and permanent makeup aren't defined yet; massage belongs to the
-Wellness range, and where barbering and permanent makeup go is open (OBS-30). A line in an undefined domain
-SHOULD be recorded as `reserved_domain`, not as unclassified, so it can be read again when the domain is
-defined. The reference reader can't yet tell those apart (OBS-25).
+is a haircut for men). **Barbering is hair**: fades and tapers, clipper cuts, line-ups and designs are
+haircut techniques (`01.01.07`-`01.01.10`), and beards (`01.11`) and shaves (`01.12`) are Hair services.
+OBS covers all of beauty; which parts of it a business, a platform or a directory shows is its own decision,
+never the standard's (principle 12). Only what isn't beauty is outside OBS: a line that is says so with
+`out_of_scope`, unless the word is part of a service's own name ("Tattoo Removal", "Teeth Whitening"). A
+line in a domain a future module will define SHOULD be recorded as `reserved_domain`, not as unclassified,
+so it can be read again when the domain is defined. The reference reader can't yet tell those apart (OBS-25).
 
 A hair salon's platform never needs to implement Aesthetics; a med spa's can implement Core and Aesthetics.
 
@@ -210,7 +215,7 @@ Nine facets, each with values and a default (`facets.yaml`):
 | `client` | any, new, returning | any |
 | `extent` (how much) | unstated, full, partial, single | unstated |
 | `length` | unstated, short, medium, long, extra_long | unstated |
-| `area` | unstated, brows, lip, chin, face, underarms, arms, legs, bikini, brazilian, back, chest, body | unstated |
+| `area` | unstated, brows, lip, chin, face, neck, underarms, arms, legs, bikini, brazilian, back, chest, body, multiple (two areas or more: never compared with one area; "Lip or Chin" is one) | unstated |
 | `level` | unstated, junior, stylist, senior, master | unstated |
 | `basis` (how it's priced) | fixed, from, range, per_unit, hourly, free, on_request | fixed |
 

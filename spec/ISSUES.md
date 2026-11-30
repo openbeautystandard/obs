@@ -1,6 +1,6 @@
 # OBS: issues
 
-**Snapshot at OBS 0.9.2.** The live tracker, with every decision and its reasoning, is
+**Snapshot at OBS 0.9.3.** The live tracker, with every decision and its reasoning, is
 [GitHub Issues](https://github.com/openbeautystandard/obs/issues): comment there, or open a new issue.
 Decided issues are closed with the decision in the closing comment; open ones say what's next.
 
@@ -35,7 +35,7 @@ Decided issues are closed with the decision in the closing comment; open ones sa
 | [#27](https://github.com/openbeautystandard/obs/issues/27) | OBS-27: Release numbering | decided | governance |
 | [#28](https://github.com/openbeautystandard/obs/issues/28) | OBS-28: External review group | needs people | governance, before 1.0 |
 | [#29](https://github.com/openbeautystandard/obs/issues/29) | OBS-29: Included vs charged separately | decided | spec |
-| [#30](https://github.com/openbeautystandard/obs/issues/30) | OBS-30: Modules: where barbering and permanent makeup go | proposal | ontology |
+| [#30](https://github.com/openbeautystandard/obs/issues/30) | OBS-30: Modules: where barbering and permanent makeup go | decided | ontology |
 | [#31](https://github.com/openbeautystandard/obs/issues/31) | OBS-31: Men's and kids' cuts as techniques | decided | ontology |
 | [#32](https://github.com/openbeautystandard/obs/issues/32) | OBS-32: Bridal hair and makeup as services | decided | ontology |
 | [#33](https://github.com/openbeautystandard/obs/issues/33) | OBS-33: Lived-in and dimensional color as techniques | decided | ontology |

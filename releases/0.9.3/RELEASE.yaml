@@ -1,0 +1,11 @@
+release: 0.9.3
+date: '2026-11-30'
+status: public draft for comment
+ontology: c3cb62b3a4dc
+codes: frozen
+notes: 'All of beauty: barbering, permanent makeup, massage and spa, piercing, teeth
+  and image consulting have codes, and only what isn''t beauty is outside OBS (OBS-30,
+  decided). Barbering is hair (fades, clipper cuts, line-ups, designs, beards, shaves);
+  OBS Wellness (20 Massage & bodywork, 21 Spa & thermal), OBS Permanent Makeup & Piercing
+  (30, 31) and OBS Beauty-Adjacent (35 Smile, 36 Image & color consulting) are draft
+  extensions; future categories start at 40.'

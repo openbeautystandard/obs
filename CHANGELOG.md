@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.3 (2026-11-30)
+
+All of beauty: barbering, permanent makeup, massage and spa, piercing, teeth and image consulting have codes, and only what isn't beauty is outside OBS (OBS-30, decided). Barbering is hair (fades, clipper cuts, line-ups, designs, beards, shaves); OBS Wellness (20 Massage & bodywork, 21 Spa & thermal), OBS Permanent Makeup & Piercing (30, 31) and OBS Beauty-Adjacent (35 Smile, 36 Image & color consulting) are draft extensions; future categories start at 40.
+
+Also new: hair loss & restoration, polish change, paraffin, press-on nails, tanning bed and strip lashes; the area facet's `neck` and `multiple` (two areas or more, never compared with one area). The reference reader: a word outside OBS inside a service's own name ("Tattoo Removal") no longer puts a line out; what a line includes in brackets isn't its service; short words ("Tint", "Wax") are read beside the line's own services.
+
+Codes: frozen, compared with 0.9.2.
+Added: `20 massage`; `21 spa`; `30 pmu`; `31 piercing`; `35 teeth`; `36 image`; `01.01.07 hair.cut.fade`; `01.01.08 hair.cut.clipper`; `01.01.09 hair.cut.lineup`; `01.01.10 hair.cut.design`; `01.06.04 hair.treatment.hair_loss`; `01.11 hair.beard`; `01.11.01 hair.beard.color`; `01.12 hair.shave`; `01.12.01 hair.shave.face`; `01.12.02 hair.shave.head`; `20.01 massage.relaxation`; `20.02 massage.deep_tissue`; `20.03 massage.hot_stone`; `20.04 massage.prenatal`; `20.05 massage.lymphatic`; `20.06 massage.reflexology`; `20.07 massage.eastern`; `20.08 massage.cupping`; `21.01 spa.sauna`; `21.02 spa.hydro`; `21.03 spa.float`; `21.04 spa.salt`; `21.05 spa.cryo`; `30.01 pmu.brows`; `30.01.01 pmu.brows.microblading`; `30.01.02 pmu.brows.powder`; `30.01.03 pmu.brows.combo`; `30.01.04 pmu.brows.nano`; `30.02 pmu.lips`; `30.03 pmu.eyeliner`; `30.04 pmu.scalp`; `30.05 pmu.freckles`; `30.06 pmu.paramedical`; `30.07 pmu.removal`; `31.01 piercing.ear`; `31.02 piercing.body`; `31.03 piercing.jewelry`; `35.01 teeth.whitening`; `35.02 teeth.gems`; `36.01 image.color_analysis`; `36.02 image.styling`; `02.03.05 nails.enhancements.press_on`; `02.05 nails.polish`; `02.06 nails.paraffin`; `06.09 skin.uv_tanning`; `07.05 makeup.strip_lashes`.
+Ontology `c3cb62b3a4dc`. Specification: [/specification/0.9.3/](/specification/0.9.3/); downloads: [/downloads/0.9.3/](/downloads/0.9.3/).
+
 ## 0.9.2 (2026-11-30)
 
 Open issues decided in public: 25 of the 35 are closed on GitHub, each with its decision and reasoning; the rest say what's next.

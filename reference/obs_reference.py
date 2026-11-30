@@ -72,6 +72,8 @@ def price_group(reg: Registry, o: dict[str, Any]) -> Optional[str]:
     if not key or reg.tax.terms[key].kind == 'category':
         return None
     line, basis = f.get('line', 'unstated'), p.get('basis', 'unstated')
+    if f.get('area') == 'multiple':                 # two areas or more: never one area's price
+        return None
     if line not in GROUPED_LINES or basis not in GROUPED_BASIS or not p.get('currency'):
         return None
     if line == 'package' and not p.get('quantity'):

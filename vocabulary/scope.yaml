@@ -1,36 +1,32 @@
-# Out of scope (playbook/rules/scope.md): a menu line or phrase with one of these words is never evidence
-# for anything in the taxonomy and is never compared. Permanent makeup, barbering, massage, wellness,
-# medicine. Merged from needs.json and salon_tags.json, 2026-11-30.
-out_of_scope: [abdominoplasty, acoustic wave, acupressure, acupuncture, adhd, alpha lipoic acid, amino acids, anesthesia,
-  animal communication, anxiety, areola, arm lift, aromatherapy, arthritis, aura, b-complex, b12, barber, barbering, bhrt,
-  bioidentical, biotin, bladder, blepharoplasty, body lift, bodywork, brazilian butt lift, breast augmentation, breast lift,
-  breast reconstruction, breast reduction, brow lift surgery, brow tattoo, buccal fat removal, cancer, cancer treatment, carpal
-    tunnel, chakra, chin implant, chiropractic, chromotherapy, chronic, circulation, clinical, clipper work, colds, combo
-    brows, compression therapy, cosmetic tattooing, counseling, craniosacral, cryo, cryotherapy, cupping, deep tissue, dental,
-  depression, dermatologist, dermatology, detox, detoxification, diagnostic, diagnostics, digestive, disc, discs, disease,
-  disorder, disorders, ear candling, ear piercing, edema, emsella, endometriosis, energy balancing, energy healing, energy
-    work, erectile, eyelid surgery, eyeliner tattoo, face lift, facelift, facelifts, fade, fades, fat transfer, fatigue, fibromyalgia,
-  fitness, float therapy, flu, foot detoxing, frozen shoulder, fue, functional medicine, fungus, fut, glp-1, glutathione,
-  graft, grief, gut health, gynecomastia, hair transplant, halotherapy, hammam, hangover, headache, headaches, healing, healing
-    touch, health, herbal, hormonal, hormone, horses, hot lather, hot stone, hot stone therapy, hot stones, hot towel shave,
-  hypnotherapy, illness, immune, immunity, implants, incontinence, infections, inflammation, infrared sauna, injuries, injury,
-  insomnia, integrative medicine, ionic, iv drip, iv hydration, iv infusion, iv infusions, iv therapy, joint, l-carnitine,
-  lab testing, labiaplasty, lice, line-ups, lip blush, lip blushing, lip lift, lipo, liposuction, lomi lomi, longevity, low
-    energy, low testosterone, lyme, lymphatic, magnesium, massage, medical, medication, medicine, meditation, mediumship,
-  menopause, mental health, mental wellness, metabolic, metabolism, micro blading, microblading, micropigmentation, microshading,
-  migraine, migraines, mommy makeover, moxibustion, muscle, muscles, myofascial, nad, nad+, nano brows, nano hairstrokes,
-  nano shading, nausea, neck lift, nerve blocks, neuromuscular, notary, nutrition, nutritional, o-shot, ocd, ombre brow, ombre
-    brows, oracle, orthodontics, otoplasty, p-shot, pain, pains, palsy, patient, patients, pcos, pellet, pellets, pelvic,
-  pemf, peptide therapy, perimenopause, periods, permanent cosmetics, permanent eyeliner, permanent jewelry, permanent makeup,
-  personal training, phlebotomy, piercing, pilates, plastic surgery, pms, pmu, postural, posture, powder brow, powder brows,
-  pregnancy massage, preventive medicine, primary care, psychiatric, psychiatry, ptsd, quiffs, raindrop therapy, readings,
-  recovery, reflexology, regenerative medicine, rehabilitation, rehabilitative, reiki, rhinoplasty, salt room, sauna, scalp
-    micropigmentation, sciatica, sclerotherapy, scoliosis, semaglutide, sermorelin, sexual, shiatsu, sinus, sleep, sound bath,
-  sound healing, sports medicine, sprains, straight razor, strain, stress, stretching, surgery, surgical, swimming, tapers,
-  tattoo, tattooing, tattoos, taurine, teeth, teeth whitening, telehealth, tendon, tension, testosterone, therapy sessions,
-  thigh lift, thyroid, tirzepatide, tmj, tooth, tooth gem, tooth gems, tooth whitening, trigger point, tui na, tummy tuck,
-  vaginal rejuvenation, vibration plate, vichy shower, weight, weight control, weight loss, weight management, wellness, whiplash,
-  wound care, yoga]
+# Outside OBS (obs/spec/obs-core-0.9.md section 1): surgery, medicine, dentistry, mental health, fitness,
+# spiritual and other services that aren't beauty. A menu line with one of these words is never evidence for
+# anything in the taxonomy and is never compared, unless the word is inside a service's own phrase ("Tattoo
+# Removal", "Teeth Whitening"). OBS reads all of beauty, barbering, permanent makeup and massage included;
+# which of it a business shows is its own decision (REVELLE's: app/models/scope.py, playbook/rules/scope.md).
+out_of_scope: [abdominoplasty, acoustic wave, acupressure, acupuncture, adhd, alpha lipoic acid, amino acids,
+  anesthesia, animal communication, anxiety, arm lift, arthritis, aura, b-complex, b12, bhrt, bioidentical, biotin,
+  bladder, blepharoplasty, body lift, brazilian butt lift, breast augmentation, breast lift, breast reconstruction,
+  breast reduction, brow lift surgery, buccal fat removal, cancer, cancer treatment, carpal tunnel, chakra, chin
+  implant, chiropractic, chromotherapy, chronic, circulation, clinical, colds, counseling, dental, depression,
+  dermatologist, dermatology, diagnostic, diagnostics, digestive, disc, discs, disease, disorder, disorders, drip
+  therapy, ear candling, edema, emsella, endometriosis, energy balancing, energy healing, energy work, erectile,
+  eyelid surgery, face lift, facelift, facelifts, fat transfer, fibromyalgia, fitness, flu, foot detoxing, frozen
+  shoulder, fue, functional medicine, fungus, fut, glp-1, glutathione, graft, grief, gut health, gynecomastia, hair
+  transplant, hangover, headache, headaches, healing, healing touch, health, herbal, hormonal, hormone, horses,
+  hypnotherapy, illness, immune, immunity, implants, incontinence, infections, inflammation, injuries, injury,
+  insomnia, integrative medicine, ionic, iv drip, iv hydration, iv infusion, iv infusions, iv therapy, iv vitamin, iv
+  vitamins, joint, l-carnitine, lab testing, labiaplasty, lice, lip lift, lipo, liposuction, longevity, low energy,
+  low testosterone, lyme, magnesium, medical, medication, medicine, meditation, mediumship, menopause, mental health,
+  mental wellness, metabolic, metabolism, migraine, migraines, mommy makeover, moxibustion, nad, nad+, nausea, neck
+  lift, nerve blocks, neuromuscular, notary, nutrition, nutritional, o-shot, ocd, oracle, orthodontics, otoplasty,
+  p-shot, pain, pains, palsy, patient, patients, pcos, pellet, pellets, pelvic, pemf, peptide therapy, perimenopause,
+  periods, personal training, phlebotomy, pilates, plastic surgery, pms, postural, posture, preventive medicine,
+  primary care, psychiatric, psychiatry, ptsd, raindrop therapy, readings, regenerative medicine, rehabilitation,
+  rehabilitative, reiki, rhinoplasty, sciatica, sclerotherapy, scoliosis, semaglutide, sermorelin, sexual, sinus,
+  sleep, sound bath, sound healing, sports medicine, sprains, strain, surgery, surgical, swimming, tattoo, tattooing,
+  tattoos, taurine, teeth, telehealth, tendon, testosterone, therapy sessions, thigh lift, thyroid, tirzepatide, tmj,
+  tooth, tummy tuck, vaginal rejuvenation, vibration plate, vitamin drip, weight, weight control, weight loss, weight
+  management, whiplash, wound care, yoga]
 context_words: [laser, style, tint, color, colour, classic, gel, wax, waxing, treatment, style, styling, cut, trim, lift,
   peel, mask, polish, basic, deluxe, signature, express, tan, thread, threading, extensions, removal, set, design, designs,
   french, chrome, hybrid, volume, dip, led, tone, toner, gloss, lamination, perm, shaping, brow, brows, lip, face, facial,

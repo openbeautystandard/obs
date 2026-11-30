@@ -20,8 +20,8 @@ registry:
   rows: [{code: 1, key: hair}]
   rejects: two digits
 - id: active-in-reserved-range
-  about: 20-29 is reserved for OBS Wellness; nothing may be active there until that extension exists
-  rows: [{code: '20', key: hair}]
+  about: 40-89 is reserved for future industry categories; nothing may be active there until a module exists
+  rows: [{code: '40', key: hair}]
   rejects: reserved
 - id: reassigned-after-release
   released: [{code: '01.04.06', key: hair.color.balayage}]
