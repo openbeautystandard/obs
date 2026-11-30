@@ -182,8 +182,11 @@ def reference_reader(reg: ref.Registry) -> Callable[[str, Any], dict[str, Any]]:
 
 # ---- Level 4: the search contract ----
 
+REF_REG: Any = None
+
+
 def search_tests(r: Report, search: Callable[[dict[str, Any], list[dict[str, Any]]], dict[str, Any]],
-                 offerings: list[dict[str, Any]], mcp: bool) -> None:
+                 offerings: list[dict[str, Any]], mcp: bool, reference: bool = True) -> None:
     req_v, resp_v = validator('search-request'), validator('search-response')
     cases = yaml.safe_load((HERE / 'fixtures' / 'search.yaml').read_text())['cases']
     for case in cases:
@@ -193,7 +196,14 @@ def search_tests(r: Report, search: Callable[[dict[str, Any], list[dict[str, Any
             if errs:
                 r.add(4, tid, False, 'request fails the schema: ' + errs[0])
                 continue
+        if case.get('retired') and not reference:
+            r.add(4, tid, True, 'skipped: needs the reference registry')
+            continue
+        if case.get('retired'):
+            REF_REG.deprecated.update(case['retired'])
         resp = search(copy.deepcopy(case['request']), copy.deepcopy(offerings))
+        for c_ in case.get('retired') or {}:
+            REF_REG.deprecated.pop(c_, None)
         errs = [e.message for e in resp_v.iter_errors(resp)]
         if errs:
             r.add(4, tid, False, 'response fails the schema: ' + errs[0])
@@ -231,6 +241,8 @@ def main() -> int:
     p.add_argument('--report', help='write the JSON report here')
     a = p.parse_args()
     reg = ref.Registry()
+    global REF_REG
+    REF_REG = reg
     offerings = json.loads(Path(a.offerings).read_text()) if a.offerings else reference_offerings(reg)
     if a.impl:
         mod, fn = a.impl.split(':')
@@ -247,7 +259,7 @@ def main() -> int:
             read = getattr(importlib.import_module(mod), fn)
         reader_tests(r, read)
     if a.level >= 4:
-        search_tests(r, search, offerings, a.mcp)
+        search_tests(r, search, offerings, a.mcp, reference=not a.impl)
     report = {'obs_version': ref.OBS_VERSION, 'registry_release': reg.release, 'profile': f'obs-0.9-l{a.level}',
               'implementation': a.name, 'tested_on': dt.date.today().isoformat(),
               'kind': 'self-test, not a certification', 'passed': r.passed(a.level),

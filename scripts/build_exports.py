@@ -29,7 +29,7 @@ from obs_paths import OBS, READER, VOCAB  # noqa: E402
 
 ROOT = OBS
 SRC = VOCAB
-SPEC_VERSION = '0.9.1'
+SPEC_VERSION = '0.9.2'
 BASE = 'https://openbeautystandard.org/'
 NS = BASE + 'ns#'
 LICENCE = 'https://creativecommons.org/licenses/by/4.0/'
@@ -58,11 +58,13 @@ def concept_uri(key: str) -> str:
 
 
 def facet_uri(facet: str, value: str | None = None) -> str:
-    return f'{BASE}facet/{facet}' + (f'/{value}' if value else '')
+    """A facet's address, and a value's: https://openbeautystandard.org/facets/extent/partial (OBS-8)."""
+    return f'{BASE}facets/{facet}' + (f'/{value}' if value else '')
 
 
 def people_uri(kind: str, key: str) -> str:
-    return f'{BASE}{kind}/{key}'
+    """/expertise/{key}, /occasions/{key}, /salon-facts/{key}: the pages that show them (OBS-8)."""
+    return f"{BASE}{ {'occasion': 'occasions', 'salon-fact': 'salon-facts'}.get(kind, kind)}/{key}"
 
 
 def walk(terms: list[dict[str, Any]], parent: str | None, depth: int, out: list[dict[str, Any]]) -> None:

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.9.2 (2026-11-30)
+
+Open issues decided in public: 25 of the 35 are closed on GitHub, each with its decision and reasoning; the rest say what's next.
+
+- **Addresses** (#8): every term's address is its page: `/facets/{facet}/{value}`, `/occasions/{key}`, `/salon-facts/{key}` (were `/facet/...`, `/occasion/...`, `/salon-fact/...`, which had no page); every facet and value has one now.
+- **Evidence** (#10): the evidence record is specified; new optional field `claim`: explicit or inferred.
+- **Spec decisions written in**: inclusions (#4, #29), keys (#6), extensions only name offerings (#23), concepts booked by name (#31-33), intervals, "mini" and languages deferred without breaking anything (#5, #21, #12), packages and combinations (#16), schema.org informative (#9).
+- **Tests**: a retired code answers as its replacement (#20); picked-only makeup terms are never read (#14).
+- **Still open**: reader fixes in progress (#1, #2, #25, #34); needs people (#15, #17, #19, #28); later (#26); proposal for comment (#30: where barbering and permanent makeup go).
+- The spec's issue list is now a snapshot of GitHub Issues at each release.
+- No change to the vocabulary, the reader or the codes.
+
+Codes: frozen, compared with 0.9.1.
+Ontology `d5836a549d02`. Specification: [/specification/0.9.2/](/specification/0.9.2/); downloads: [/downloads/0.9.2/](/downloads/0.9.2/).
+
 ## 0.9.1 (2026-11-30)
 
 Relaxed by design, and the codes are frozen.

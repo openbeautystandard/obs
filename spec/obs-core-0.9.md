@@ -129,16 +129,17 @@ never required at any conformance level.
 - A provider keeps its own SKUs and booking ids separately; the 99 local codes per canonical code are for
   named offerings, not a limit on a menu.
 - An extension never becomes a canonical code without the registry's review (section 12).
+- An extension only names an offering: its facets and price belong to the offering, never to the extension (OBS-23).
 
-### 3.3 Addresses (proposed, issue OBS-8)
+### 3.3 Addresses
 
-Nothing has been published at these yet.
+Every address is a page on openbeautystandard.org, with the term's machine-readable form beside it (OBS-8).
 
 | What | Pattern |
 | --- | --- |
 | A service concept | `https://openbeautystandard.org/concepts/{code}` (`.../concepts/01.04.06`) |
-| A facet / a facet value | `https://openbeautystandard.org/facet/{facet}` / `.../facet/{facet}/{value}` |
-| Expertise, occasion, salon fact | `https://openbeautystandard.org/expertise/{key}`, `/occasion/{key}`, `/salon-fact/{key}` |
+| A facet / a facet value | `https://openbeautystandard.org/facets/{facet}` / `.../facets/{facet}/{value}` |
+| Expertise, occasion, salon fact | `https://openbeautystandard.org/expertise/{key}`, `/occasions/{key}`, `/salon-facts/{key}` |
 | OBS's own properties | `https://openbeautystandard.org/ns#` |
 | Schemas | `https://openbeautystandard.org/schema/0.9/{name}.schema.json` |
 
@@ -169,7 +170,7 @@ Relations between concepts:
 | Relation | Meaning |
 | --- | --- |
 | `broader` / `narrower` | is a kind of. A search for a concept SHOULD include everything narrower. |
-| `mayInclude` | a line naming both is one line of the first: "Cut & Blowdry" is a haircut. It does **not** mean every haircut includes a blowout (issue OBS-4). |
+| `mayInclude` | a line naming both is one line of the first: "Cut & Blowdry" is a haircut. It does **not** mean every haircut includes a blowout (OBS-4). What a particular offering includes or charges separately is the provider's to say (`includes`, `charged_separately`), and that wins (OBS-29). |
 | `notWith` | a phrase that, when present, means the concept is not what the line says ("Brazilian blowout" is not a blowout). |
 | `hasFacet` | which facets matter for this concept's price comparison (section 6). |
 | `doneBy` | the professions that do a category's services (informative). |
@@ -178,6 +179,11 @@ A code identifies **what service**; facets say **which variant**. Variants are n
 partial long-hair balayage and full short-hair balayage share `01.04.06` and are different price groups.
 
 Siblings are never merged: Balayage and Highlights are both kinds of Hair color, and neither is the other.
+
+Some concepts are booked by name although another dimension also describes them: Men's cut and Kids' cut
+(also an audience), Bridal hair and Bridal makeup (also the bridal occasion), Lived-in and Dimensional color
+(also a look). They stay concepts, because menus and people use them as services, and a reading SHOULD record the
+audience or occasion as well (OBS-31, OBS-32, OBS-33).
 
 ## 5. Expertise, occasions and salon facts
 
@@ -207,6 +213,10 @@ Nine facets, each with values and a default (`facets.yaml`):
 | `area` | unstated, brows, lip, chin, face, underarms, arms, legs, bikini, brazilian, back, chest, body | unstated |
 | `level` | unstated, junior, stylist, senior, master | unstated |
 | `basis` (how it's priced) | fixed, from, range, per_unit, hourly, free, on_request | fixed |
+
+In 0.9 there is no interval facet: "Volume 2 Week Fill" keeps "2 week" in its words (OBS-5); "mini" reads as
+`extent: partial` (OBS-21); labels are English, and translations can be added later as further labels (OBS-12).
+Each can be added without breaking anything (section 11).
 
 **Stated versus unknown.** In exchange, a facet a line doesn't state is left out, and left out means
 unknown: it MUST NOT be read as the default. An offering states `visit: full` when the line says "Full Set";
@@ -273,8 +283,11 @@ reader gets there by context, longest-phrase matching and an abstain rule; those
 **Evidence.** A claim that a professional or a salon offers a concept MUST carry where it came from (the
 menu line, the page, the words). A salon's own menu is evidence about the salon; it MUST NOT by itself be
 presented as a named professional's claim. When a professional sets or removes a term on their own page,
-that choice MUST win over what was read, including after a re-read. The evidence record (source address,
-when it was read, explicit or inferred, how strong) is not yet specified (issue OBS-10).
+that choice MUST win over what was read, including after a re-read. The evidence record (OBS-10) is the
+`evidence` object of OBS Schema: where it came from (`source_type`, `source_url`), when (`observed_at`), whose claim
+it is (`scope`: the business, or a named `professional_id`), the words as written (`text`), and `claim`: `explicit`
+(the source says it) or `inferred` (read from context, such as a heading). A provider's own data wins over
+anything read elsewhere; freshness is judged by `observed_at`, by the client.
 
 ## 9. Formats
 
@@ -282,7 +295,7 @@ Each release is published from the YAML source as SKOS in Turtle and JSON-LD, an
 SHA-256 checksums and a manifest naming the release, the ontology version and the source commit
 (`scripts/build_exports.py`). Exports MUST NOT be edited by hand.
 
-**schema.org.** A menu line SHOULD be published as an `Offer` whose `itemOffered` is a `Service` with
+**schema.org** (informative, OBS-9). A menu line MAY be published as an `Offer` whose `itemOffered` is a `Service` with
 `serviceType` = the concept's label, `additionalType` = the concept's address, and `category` = the facet
 values' addresses (proposed, issue OBS-9). A `from` price is a `minPrice`; a per-unit price a
 `UnitPriceSpecification`. A professional's `knowsAbout` MAY list the addresses of what they offer.

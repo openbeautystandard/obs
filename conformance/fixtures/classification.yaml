@@ -16,3 +16,4 @@ cases:
 - {id: kids-cut, text: "Kids Cut (12 & under)", heading: Haircuts, expect: {codes: ['01.01.06'], facets: {audience: kids}}}
 - {id: partial-long, text: "Partial Balayage – Long Hair", heading: Color, expect: {codes: ['01.04.06'], facets: {extent: partial, length: long}}}
 - {id: unknown, text: Oxygen Glow Ritual, heading: Studio Rituals, expect: {codes: []}}
+- {id: picked-only-never-read, about: "OBS-14: makeup looks are picked by a professional, never read from a menu", text: Soft Glam Makeup, heading: Makeup, expect: {codes: ['07.01']}}

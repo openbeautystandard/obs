@@ -109,7 +109,8 @@ def offerings_from_menu(reg: Registry, provider_id: str, menu: Iterable[dict[str
             'classification': {'status': status, **({'via': via_word[c.via]} if c.via else {})},
             'service_code': code, 'facets': facets,
             'evidence': [{'source_type': 'provider_menu', 'scope': 'business', 'source_url': source_url,
-                          'observed_at': observed_at, 'text': line['text']}]}
+                          'observed_at': observed_at, 'text': line['text'],
+                          'claim': 'explicit' if c.via == 'name' else 'inferred'}]}
         if line.get('heading'):
             o['heading'] = line['heading']
         if len(codes) > 1:

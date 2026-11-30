@@ -1,44 +1,43 @@
-# OBS: open issues before 1.0
+# OBS: issues
 
-**Status: open, 30 November 2026.** Decisions the specification needs before 1.0.0, found while revising
-the whitepaper (*The Language of Beauty*) and running the reference reader on the invented Alder & Finch
-menu (`../fixtures/alder-and-finch.yaml`). None of these has been changed in the ontology or the reader:
-each waits for a decision. "Before 1.0" means the release can't be approved without it.
+**Snapshot at OBS 0.9.2.** The live tracker, with every decision and its reasoning, is
+[GitHub Issues](https://github.com/openbeautystandard/obs/issues): comment there, or open a new issue.
+Decided issues are closed with the decision in the closing comment; open ones say what's next.
 
-| # | Issue | Kind | Before 1.0 |
+| Issue | Title | Status | Area |
 | --- | --- | --- | --- |
-| OBS-1 | Brand words read as services: "The Blonde Reset — Full Foil, Long Hair" reads as Blonding + Highlights, a combination, so it isn't compared. "Blonde" here is part of a marketing name. Options: give a technique word less weight when a sibling technique is also named; read a marketing name (before a dash) apart from its description. | reader | yes |
-| OBS-2 | A facet set for a concept that doesn't have it: "Back to Roots — Root Touch-Up" records area: back. Root touch-up has no area facet, so the price group is right, but the stored reading is wrong. Proposed rule (spec 6): record a facet value only for a facet the concept has, or for `line`, `audience`, `level`, `client`, `basis`. | reader + spec | yes |
-| OBS-3 | **Decided 2026-11-30 (review): `basis` is part of the price group** (spec 7); REVELLE's stored `price_key` still groups them and will follow. Was: set and starting prices share a price group ("from $185" beside "$260"). Proposed: `basis` joins the price group, or only `fixed` is compared and `from` / `range` are shown apart. Changes how many lines are comparable (66.1% today); measure before deciding. | spec | yes |
-| OBS-4 | `includes` reads as universal ("a haircut includes its styling"). In the reader it only means that a line naming both is one line of the first. Proposed: rename to `mayInclude` in the exports (done in the draft) and the YAML; review each use (root touch-up includes gray, all-over color and gloss; facial includes devices, extractions and dermaplaning). | spec | yes |
-| OBS-5 | No interval facet: "Volume 2 Week Fill" keeps "2 week" only in its text. Decide whether an interval (2 weeks, 3 weeks) is a facet that splits fill prices. | spec | no |
-| OBS-6 | Keys encode the tree path (`hair.color.balayage`). If a concept moves, its key no longer matches its place. Nothing is published yet, so 1.0 could switch to opaque keys; otherwise the spec must say a key is an identifier, not a path (the draft does). | spec | yes |
-| OBS-7 | **Exchange decided 2026-11-30: a facet left out is unknown, never the default; `basis: unstated` exists** (spec 6). The reader still can't tell a stated full set or fixed price from an unknown one. Was: `visit` defaults to `full`: a line that doesn't say its visit is treated as a full set or new visit, so "Gel-X" and "Gel-X Full Set" share a group. The same for `basis` defaulting to `fixed` when the price type is unknown. Proposed: an `unstated` value. | spec | yes |
-| OBS-8 | Address patterns for facets, expertise, occasions and salon facts (spec 3, proposed). Decide them, and the separation of the `concept/` namespace from the others, before anything is published. | spec | yes |
-| OBS-9 | schema.org mapping: facet values in `Service.category` is a proposal. Run the example and real pages through a validator; decide `knowsAbout` for a `Person` versus a business. | spec | yes |
-| OBS-10 | The evidence record isn't specified: source address, when read, explicit or inferred, strength, salon-level or a named professional, stale evidence and corrections. REVELLE's own evidence sources are a starting point; the spec needs a schema. | spec | yes |
-| OBS-11 | Injectables and medical scope: `scope.yaml` lists "medical", "clinical" and similar words as out of scope while injectables are in. Write the boundary down (which medical-spa lines are in), and the no-licensure-claim rule (spec 1). | spec | yes |
-| OBS-12 | Languages: labels are English only. An earlier draft of the paper said screens show labels "translated"; removed. Decide whether 1.0 includes Spanish labels. | spec | no |
-| OBS-13 | **Decided 2026-11-30 (review): OBS's rule is neutral** (men's with men's, masters' with masters', kids' with kids'); which groups to show is each implementation's choice, and REVELLE's exclusions are REVELLE's methodology. Still to do: move REVELLE's own constants into its code's documentation. Was: price comparison exclusions are code constants (`COMPARABLE_BASIS`, `COMPARABLE_LEVEL`, audiences `any` and `women`): move them into the files so the spec and the reader read the same rule. | spec + reader | yes |
-| OBS-14 | 25 makeup terms are `read: false` (picked only). Say in the spec and the fixtures that a reader must never assign them. | spec | no |
-| OBS-15 | Evaluation before 1.0: a held-out sample of a few thousand lines, stratified by category and source, including abstentions, reviewed by independent beauty professionals, with disagreements reported. The 150-line check was REVELLE's own, on the sample the rules were written against. | evaluation | yes |
-| OBS-16 | Combination lines and packages: decide whether a package's per-visit price (three haircuts for $225) can ever be compared, and how a combination's concepts are shown as evidence. | spec | no |
-| OBS-17 | Licences, contributor terms (DCO proposed) and trademark policy need counsel's review, with Revelle LLC as the rights holder. | legal | yes |
-| OBS-18 | **Decided 2026-11-30: keep the current order; codes frozen from 0.9.1.** Was: code assignment (30 November 2026) follows the tree's order in `services.yaml`, so Hair color is `01.04` and Balayage `01.04.06`, not the addendum's illustrative `01.02` / `01.02.03`. Review the order once, before the first release freezes it; after that it never changes. | codes | yes |
-| OBS-19 | Concepts have labels and words but no written definitions. Each needs a one-sentence definition before 1.0 (the registry entry and the concept page show it). | spec | yes |
-| OBS-20 | No code is deprecated yet, so `deprecated_code` (agent spec 4) has no test fixture. Add a fixture registry with a retired code and its replacements. | conformance | no |
-| OBS-21 | "Mini" ("Mini Foil Brightening") reads as extent: partial; OBS has no "mini". Decide whether `extent` needs a value between single and partial. | spec | no |
-| OBS-22 | Location in search is passed to the provider unspecified (a query or a point and radius). Decide whether 1.0 defines distance and ordering, or leaves them to providers. | agent | no |
-| OBS-23 | The schemas are generated with OBS's own facet lists; a provider extension's `label` is free text. Decide whether extensions may carry their own facets or price, or only point at offerings. | schema | no |
-| OBS-24 | CI: `codes.py check` and the conformance run belong in the public repository's CI once it exists; until then they run by hand. | conformance | yes |
-| OBS-25 | Reserved domains: the reader can't tell barbering, massage or permanent makeup (reserved) from medicine or surgery (outside OBS), and it reads "Beard Trim" under a Barbering heading as a haircut `01.01`. It should return `reserved_domain`. | reader | yes |
-| OBS-26 | The new exchange fields (duration, processing time, requires, delivery, includes, charged separately, unit, quantity, mandatory charges, promotional) aren't extracted by the reader from menu text; a package's quantity ("3 Visits") isn't read, so no package has a price group yet. | reader | no |
-| OBS-27 | **Decided 2026-11-30: 0.9 is the public draft for comment, then 0.9.1, then 1.0** (spec status line). Was: release numbering: the review recommends a public 0.9 proposal for comments, 0.9.1 with external feedback, then 1.0. Today the draft is labelled 0.9.0. Decide, then rename everywhere (spec, site, paper, schemas' `obs_version`). | release | yes |
-| OBS-28 | An external review group before 1.0 (8-12 working professionals across disciplines, 3-5 salon owners, 2-3 booking-software engineers, 1-2 standards specialists, 2-3 AI-integration developers), its feedback and decisions published. | governance | yes |
-| OBS-29 | Inclusion semantics: `mayInclude` (a line naming both is one line) versus an offering's explicit `includes` (this highlights service includes a toner) versus `charged_separately`. Write the rule and fixtures ("Highlights with toner", "Gel-X removal and new set"). | spec | yes |
-| OBS-30 | Modules: Core `01`-`07`, OBS Aesthetics `08`-`19`, Wellness `20`-`29`, future `30`-`89`, special-purpose `90`-`99` (proposed 2026-11-30). Open: where barbering and permanent makeup go; whether Core's laser & light `06.06`, skin tightening `06.05` and body treatments `06.07` belong to Aesthetics (codes stay; only the module changes); what "special-purpose" may hold. | modules | yes |
-| OBS-31 | Audience as a technique: Men's cut (`01.01.05`) and Kids' cut (`01.01.06`) are techniques, though `audience` is already a facet. Decide whether they stay concepts (people choose them by name) or become Haircut with `audience: men` / `kids`; codes would stay, deprecated with replacements. | ontology | yes |
-| OBS-32 | Occasion as a service: Bridal hair and Bridal makeup are services, though occasions (`for.bridal`) are modelled separately. Decide whether they stay services (trials, on-location, their own pricing) or become their base service with the occasion. | ontology | yes |
-| OBS-33 | Looks as techniques: Lived-in color and Dimensional color describe a result or style as much as a method. Decide whether they are techniques beside Balayage and Highlights, or a separate dimension (a look) that any color technique can have. | ontology | yes |
-| OBS-34 | Removal read as a combination: "Soak Off" under an Enhancements heading reads as Manicure + Nail extensions instead of nail extensions, visit: removal ("Acrylic Removal" reads correctly). | reader | no |
-| OBS-35 | **Decided 2026-11-30: relaxed compatibility.** OBS only adds; receivers ignore what they don't know; `obs_version` is informational; unknown or retired codes degrade to a parent or replacement with a note; search returns related services (broader, sibling, same category) labelled, and the client decides what to show. Only a code's meaning is firm (agent spec 1, Core 11). | spec | done |
+| [#1](https://github.com/openbeautystandard/obs/issues/1) | OBS-1: Brand words read as services ("The Blonde Reset") | in progress | reader, before 1.0 |
+| [#2](https://github.com/openbeautystandard/obs/issues/2) | OBS-2: A facet recorded for a concept that doesn't have it ("Back to Roots" → area: back) | in progress | reader, before 1.0 |
+| [#3](https://github.com/openbeautystandard/obs/issues/3) | OBS-3: Set and starting prices in one price group | decided | spec |
+| [#4](https://github.com/openbeautystandard/obs/issues/4) | OBS-4: "includes" reads as universal | decided | spec |
+| [#5](https://github.com/openbeautystandard/obs/issues/5) | OBS-5: Interval facet for fills ("2 week") | decided | spec |
+| [#6](https://github.com/openbeautystandard/obs/issues/6) | OBS-6: Keys encode the tree path | decided | spec |
+| [#7](https://github.com/openbeautystandard/obs/issues/7) | OBS-7: Unstated facets read as defaults (visit: full, basis: fixed) | decided | spec |
+| [#8](https://github.com/openbeautystandard/obs/issues/8) | OBS-8: Addresses for facets, expertise, occasions and salon facts | decided | spec |
+| [#9](https://github.com/openbeautystandard/obs/issues/9) | OBS-9: schema.org mapping | decided | spec |
+| [#10](https://github.com/openbeautystandard/obs/issues/10) | OBS-10: The evidence record | decided | spec |
+| [#11](https://github.com/openbeautystandard/obs/issues/11) | OBS-11: Injectables and the medical boundary | decided | spec |
+| [#12](https://github.com/openbeautystandard/obs/issues/12) | OBS-12: Languages | decided | spec |
+| [#13](https://github.com/openbeautystandard/obs/issues/13) | OBS-13: Price comparison left out men's, kids', masters' and new-client prices | decided | spec |
+| [#14](https://github.com/openbeautystandard/obs/issues/14) | OBS-14: Picked-only makeup terms | decided | spec, conformance |
+| [#15](https://github.com/openbeautystandard/obs/issues/15) | OBS-15: Independent evaluation before 1.0 | needs people | before 1.0 |
+| [#16](https://github.com/openbeautystandard/obs/issues/16) | OBS-16: Packages and combinations | decided | spec |
+| [#17](https://github.com/openbeautystandard/obs/issues/17) | OBS-17: Licences, contributor terms and trademark: legal review | needs people | governance, before 1.0 |
+| [#18](https://github.com/openbeautystandard/obs/issues/18) | OBS-18: Code order before the freeze | decided | spec |
+| [#19](https://github.com/openbeautystandard/obs/issues/19) | OBS-19: Definitions for every concept | needs people | ontology, before 1.0 |
+| [#20](https://github.com/openbeautystandard/obs/issues/20) | OBS-20: Test for a retired code | decided | conformance |
+| [#21](https://github.com/openbeautystandard/obs/issues/21) | OBS-21: "Mini" has no extent value | decided | spec |
+| [#22](https://github.com/openbeautystandard/obs/issues/22) | OBS-22: Location in search | decided | spec |
+| [#23](https://github.com/openbeautystandard/obs/issues/23) | OBS-23: What a provider extension may carry | decided | spec |
+| [#24](https://github.com/openbeautystandard/obs/issues/24) | OBS-24: CI in the public repository | decided | conformance |
+| [#25](https://github.com/openbeautystandard/obs/issues/25) | OBS-25: Reserved domains, and "Beard Trim" read as a haircut | in progress | reader, before 1.0 |
+| [#26](https://github.com/openbeautystandard/obs/issues/26) | OBS-26: Reading duration, quantity and the other new fields from menus | later | reader |
+| [#27](https://github.com/openbeautystandard/obs/issues/27) | OBS-27: Release numbering | decided | governance |
+| [#28](https://github.com/openbeautystandard/obs/issues/28) | OBS-28: External review group | needs people | governance, before 1.0 |
+| [#29](https://github.com/openbeautystandard/obs/issues/29) | OBS-29: Included vs charged separately | decided | spec |
+| [#30](https://github.com/openbeautystandard/obs/issues/30) | OBS-30: Modules: where barbering and permanent makeup go | proposal | ontology |
+| [#31](https://github.com/openbeautystandard/obs/issues/31) | OBS-31: Men's and kids' cuts as techniques | decided | ontology |
+| [#32](https://github.com/openbeautystandard/obs/issues/32) | OBS-32: Bridal hair and makeup as services | decided | ontology |
+| [#33](https://github.com/openbeautystandard/obs/issues/33) | OBS-33: Lived-in and dimensional color as techniques | decided | ontology |
+| [#34](https://github.com/openbeautystandard/obs/issues/34) | OBS-34: "Soak Off" read as a combination | in progress | reader |
+| [#35](https://github.com/openbeautystandard/obs/issues/35) | OBS-35: Relaxed compatibility | decided | spec |

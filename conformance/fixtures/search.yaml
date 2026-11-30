@@ -69,6 +69,12 @@ cases:
 - id: unknown-fields-ignored
   request: {service_code: '03.01.03', facets: {visit: fill}, expand: exact, future_field: {anything: true}}
   expect: {j5: exact}
+- id: retired-code-answers-as-replacement
+  about: "OBS-20: a retired code is answered as its replacement, with a note (the reference registry retires 01.04.98 for this case)"
+  retired: {'01.04.98': ['01.04.06']}
+  request: {service_code: '01.04.98', facets: {extent: partial, length: long}, expand: exact}
+  expect: {j1: exact, h1: exact, h5: exact}
+  notes: ['01.04.98 is retired; answered as 01.04.06']
 - id: no-usable-code
   request: {facets: {visit: fill}}
   error: invalid_request
