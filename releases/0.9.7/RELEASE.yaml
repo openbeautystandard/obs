@@ -1,0 +1,13 @@
+release: 0.9.7
+date: '2026-12-04'
+status: public draft for comment
+ontology: 22b02732ccdd
+codes: frozen
+notes: 'Reader fix (OBS-37): the word "enhancement" is read as nail extensions only
+  when the heading, the business or other words in the line are about nails; elsewhere
+  the line is read from its other words or left unknown, as section 8 requires (a
+  med spa''s "Cheekbones Enhancement" is cheek filler, a spa''s "Aromatherapy Enhancement"
+  is massage). "Cheek, chin and jawline enhancement" are read as the matching fillers.
+  Conformance test cases can give the business''s kind (`kind`), passed to a reader
+  only when a case has one. Checked against 168,908 real menu lines: none at a nail
+  business changed. No codes changed.'

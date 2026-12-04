@@ -1,6 +1,6 @@
 # OBS: issues
 
-**Snapshot at OBS 0.9.6.** The live tracker, with every decision and its reasoning, is
+**Snapshot at OBS 0.9.7.** The live tracker, with every decision and its reasoning, is
 [GitHub Issues](https://github.com/openbeautystandard/obs/issues): comment there, or open a new issue.
 Decided issues are closed with the decision in the closing comment; open ones say what's next.
 
@@ -42,3 +42,4 @@ Decided issues are closed with the decision in the closing comment; open ones sa
 | [#34](https://github.com/openbeautystandard/obs/issues/34) | OBS-34: "Soak Off" read as a combination | closed | reader |
 | [#35](https://github.com/openbeautystandard/obs/issues/35) | OBS-35: Relaxed compatibility | decided | spec |
 | [#36](https://github.com/openbeautystandard/obs/issues/36) | OBS-36: A back facial has no area (facials have no area facet) | closed |  |
+| [#37](https://github.com/openbeautystandard/obs/issues/37) | OBS-37: "Enhancement" read as nail extensions without nail context | closed | bug, reader, conformance |
