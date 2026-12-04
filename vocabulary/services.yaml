@@ -206,7 +206,7 @@
     - key: hair.color.gray
       label: Gray coverage & blending
       slug: gray-blending
-      words: [grey blending, grey coverage, gray blend, silver, gray coverage & blending]
+      words: [grey blending, grey coverage, gray blend, gray blending, gray coverage, silver, gray coverage & blending]
       was:
         need: [hair.color.gray]
         spec: [Gray Blending, Gray Coverage]
@@ -1093,19 +1093,19 @@
     - key: injectables.filler.cheeks
       label: Cheek filler
       slug: cheek-fillers
-      words: [cheek fillers, cheek augmentation]
+      words: [cheek fillers, cheek augmentation, cheek enhancement, cheekbone enhancement]
       was:
         spec: [Cheek Fillers]
     - key: injectables.filler.chin
       label: Chin filler
       slug: chin-fillers
-      words: [chin fillers, chin augmentation]
+      words: [chin fillers, chin augmentation, chin enhancement]
       was:
         spec: [Chin Fillers]
     - key: injectables.filler.jawline
       label: Jawline filler
       slug: jawline-fillers
-      words: [jawline fillers, jawline contouring, jaw filler]
+      words: [jawline fillers, jawline contouring, jaw filler, jawline enhancement]
       was:
         spec: [Jawline Fillers]
     - key: injectables.filler.under_eye

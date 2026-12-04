@@ -92,12 +92,14 @@ def price_group(reg: Registry, o: dict[str, Any]) -> Optional[str]:
 
 
 def offerings_from_menu(reg: Registry, provider_id: str, menu: Iterable[dict[str, Any]], source_url: str,
-                        observed_at: str, currency: str = 'USD') -> list[dict[str, Any]]:
-    """Each line ({id, heading, text, price, price_type}) read into an offering, its words kept as written."""
+                        observed_at: str, currency: str = 'USD', kind: Optional[str] = None) -> list[dict[str, Any]]:
+    """Each line ({id, heading, text, price, price_type}) read into an offering, its words kept as written.
+    kind: the business's kind or the professional's trade, when known (spec 8: read with the line)."""
     out = []
     via_word = {'name': 'line', 'section': 'heading', 'business': 'business'}
     for line in menu:
-        c = voc.classify_line(line['text'], line.get('heading'), price_type=line.get('price_type'), tax=reg.tax)
+        c = voc.classify_line(line['text'], line.get('heading'), kind=line.get('kind') or kind,
+                              price_type=line.get('price_type'), tax=reg.tax)
         # stated facets only; `line` is always stated (the reader decides it from the words or the heading)
         facets = {f: getattr(c, f) for f in ('visit', 'audience', 'client', 'extent', 'length', 'area', 'level')
                   if getattr(c, f) != reg.default(f)}

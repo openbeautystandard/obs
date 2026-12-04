@@ -102,6 +102,7 @@ class Taxonomy:
     out_of_scope: tuple[str, ...]
     context_words: frozenset[str]
     says_nothing: tuple[str, ...]
+    only_in_context: frozenset[str] = frozenset()     # read only where the heading or business agrees (OBS-37)
     by_slug: dict[str, str] = field(default_factory=dict)
     by_was: dict[tuple[str, str], tuple[str, ...]] = field(default_factory=dict)
     children: dict[Optional[str], list[str]] = field(default_factory=dict)
@@ -244,7 +245,8 @@ def load(directory: str | Path) -> Taxonomy:
                 for k, v in facets.items()},
         out_of_scope=tuple(scope.get('out_of_scope') or ()),
         context_words=frozenset(tokens(' '.join(scope.get('context_words') or ()))),
-        says_nothing=tuple(scope.get('says_nothing') or ()))
+        says_nothing=tuple(scope.get('says_nothing') or ()),
+        only_in_context=frozenset(tokens(' '.join(scope.get('only_in_context') or ()))))
     for t in terms.values():
         tax.children.setdefault(t.parent, []).append(t.key) if t.kind in ('category', 'service', 'technique') else None
         if t.kind in ('category', 'service', 'technique'):
@@ -371,6 +373,20 @@ def _read_in(tax: Taxonomy, words: str, cat: str, section: Optional[str] = None)
     return []
 
 
+def _in_context(tax: Taxonomy, keys: list[str], matches: list[Match], cats: set[str]) -> tuple[list[str], list[Match]]:
+    """A word read only in context ("Enhancements") counts only where `cats` (the heading's, the business's, the
+    line's other words') has its category; else it says nothing: ambiguous is unknown, never the nearest (OBS-37)."""
+    if not tax.only_in_context:
+        return keys, matches
+    off = {k for m in matches if m.size == 1 and m.words in tax.only_in_context
+           for k in m.keys if tax.terms[k].category not in cats}
+    if not off:
+        return keys, matches
+    left = [m for m in matches if not (m.size == 1 and m.words in tax.only_in_context and set(m.keys) <= off)]
+    still = {k for m in left for k in m.keys}
+    return [k for k in keys if k not in off or k in still], left
+
+
 def _services(tax: Taxonomy, text: str) -> tuple[list[str], list[Match]]:
     toks = tokens(text)
     matches = _find(toks, tax._service_words)
@@ -486,9 +502,16 @@ def classify_line(name: str, section: Optional[str] = None, description: Optiona
                     out.basis = fv.split(':', 1)[1]
 
     # The service
-    section_keys = _services(tax, section)[0] if section else []
-    section_cats = _category_of(tax, section_keys)
     kind_cats = {t.category for t in tax.categories() if kind and (kind in t.kinds or kind in t.trades)}
+    section_keys, section_matches = _services(tax, section) if section else ([], [])
+    # Words read only in context (OBS-37), in the heading and then the line, each against the other and the business
+    line_cats = {tax.terms[k].category for m in service_matches if not (m.size == 1 and m.words in tax.only_in_context)
+                 for k in m.keys}
+    heard = bool(section_keys)
+    section_keys, section_matches = _in_context(tax, section_keys, section_matches, kind_cats | line_cats)
+    heading_unread = heard and not section_keys     # a heading we can't place: no guessing past it
+    section_cats = _category_of(tax, section_keys)
+    service_keys, service_matches = _in_context(tax, service_keys, service_matches, kind_cats | section_cats | line_cats)
     context = section_cats or kind_cats
     # A single word that needs context ("Tint", "Fill", "Classic"), against a section that says otherwise
     weak = bool(service_keys) and all(m.size == 1 and m.words in tax.context_words for m in service_matches)
@@ -540,7 +563,7 @@ def classify_line(name: str, section: Optional[str] = None, description: Optiona
     if not service_keys and section_keys:
         service_keys = section_keys if len(section_keys) == 1 else []
         out.via = 'section' if service_keys else None
-    if not service_keys and out.area != 'unstated' and not section_keys:
+    if not service_keys and out.area != 'unstated' and not section_keys and not heading_unread:
         # "Chin", "Full Legs" with no section that says otherwise: waxing, unless an injector's or a med spa's
         if 'injectables' not in kind_cats:          # (a category: waxing is the commonest line with one)
             service_keys = ['hair_removal']
