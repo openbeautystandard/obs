@@ -21,7 +21,7 @@ import json
 import sys
 import tempfile
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Optional
 
 import yaml
 
@@ -159,10 +159,12 @@ def level_tests(r: Report, reg: ref.Registry, offerings: list[dict[str, Any]], l
 
 # ---- A reader (optional): readings agree with the classification fixtures, whatever the method ----
 
-def reader_tests(r: Report, read: Callable[[str, Any], dict[str, Any]]) -> None:
+def reader_tests(r: Report, read: Callable[..., dict[str, Any]]) -> None:
     cases = yaml.safe_load((HERE / 'fixtures' / 'classification.yaml').read_text())['cases']
     for case in cases:
-        got = read(case['text'], case.get('heading'))
+        # the business's kind only where a case gives one, so a reader taking (text, heading) still runs (spec 8)
+        got = read(case['text'], case.get('heading'), case['kind']) if case.get('kind') else read(
+            case['text'], case.get('heading'))
         want = case['expect']
         bad = []
         if sorted(got.get('codes') or []) != sorted(want.get('codes') or []):
@@ -174,9 +176,10 @@ def reader_tests(r: Report, read: Callable[[str, Any], dict[str, Any]]) -> None:
         r.add(2, f"R-{case['id']}", not bad, '; '.join(bad))
 
 
-def reference_reader(reg: ref.Registry) -> Callable[[str, Any], dict[str, Any]]:
-    def read(text: str, heading: Any) -> dict[str, Any]:
-        o = ref.offerings_from_menu(reg, 'x', [{'id': 1, 'text': text, 'heading': heading}], 'https://x.example', '2026-11-30')[0]
+def reference_reader(reg: ref.Registry) -> Callable[..., dict[str, Any]]:
+    def read(text: str, heading: Any, kind: Optional[str] = None) -> dict[str, Any]:
+        o = ref.offerings_from_menu(reg, 'x', [{'id': 1, 'text': text, 'heading': heading}], 'https://x.example', '2026-11-30',
+                                    kind=kind)[0]
         return {'codes': [o['service_code']] if o.get('service_code') else list(o.get('also_codes') or []), 'facets': o['facets']}
     return read
 
@@ -237,7 +240,7 @@ def main() -> int:
     p.add_argument('--offerings', help='a JSON list of offerings exported by the implementation')
     p.add_argument('--impl', help='module:function taking (request, offerings) and returning a response')
     p.add_argument('--mcp', action='store_true', help='also test the MCP binding (when the implementation claims it)')
-    p.add_argument('--reader', help="module:function taking (text, heading) and returning {codes, facets}; 'reference' for OBS's")
+    p.add_argument('--reader', help="module:function taking (text, heading[, kind]) and returning {codes, facets}; 'reference' for OBS's")
     p.add_argument('--name', default='OBS reference implementation')
     p.add_argument('--report', help='write the JSON report here')
     a = p.parse_args()
