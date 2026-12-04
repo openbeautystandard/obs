@@ -23,3 +23,11 @@ cases:
 - {id: removal-under-manicures, about: "OBS-34: under Manicures, the manicure's", text: Gel Removal, heading: Manicures, expect: {codes: ['02.01'], facets: {visit: removal}}}
 - {id: facial-usual-area, about: "OBS-36: a facial is on the face unless the line says another area", text: Face Firming Facial, heading: Facials, expect: {codes: ['06.01'], facets: {area: unstated}}}
 - {id: facial-other-area, about: "OBS-36: a belly facial is a facial, area chest", text: Belly Facial, heading: Facials, expect: {codes: ['06.01'], facets: {area: chest}}}
+- {id: enhancement-cheek-filler, about: "OBS-37: a med spa's cheek enhancement is cheek filler, never nail extensions", text: Cheekbones Enhancement, heading: Injectables, kind: medspa, expect: {codes: ['08.02.02']}}
+- {id: enhancement-chin-filler, about: "OBS-37", text: Chin Enhancement, heading: Fillers, kind: medspa, expect: {codes: ['08.02.03']}}
+- {id: enhancement-massage-add-on, about: "OBS-37: a massage add-on under its own heading", text: Aromatherapy Enhancement, heading: Massage Enhancements, kind: spa, expect: {codes: ['20']}}
+- {id: enhancement-no-context, about: "OBS-37: 'enhancement' with nothing that says nails is unknown", text: Male Enhancement, heading: Sexual Health, kind: medspa, expect: {codes: []}}
+- {id: enhancements-heading-at-a-spa, about: "OBS-37: a spa's Enhancements heading says nothing about nails", text: Eye Treatment, heading: Enhancements, kind: spa, expect: {codes: []}}
+- {id: enhancements-heading-at-a-nail-salon, about: "OBS-37: at a nail salon it is nail extensions", text: Ombre Full Set, heading: Enhancements, kind: nail_salon, expect: {codes: ['02.03']}}
+- {id: enhancements-alone-at-a-nail-salon, about: "OBS-37", text: Enhancements, kind: nail_salon, expect: {codes: ['02.03']}}
+- {id: enhancements-alone, about: "OBS-37: alone, with no heading or business, unknown", text: Enhancements, expect: {codes: []}}

@@ -31,6 +31,10 @@ context_words: [laser, style, tint, color, colour, classic, gel, wax, waxing, tr
   peel, mask, polish, basic, deluxe, signature, express, tan, thread, threading, extensions, removal, set, design, designs,
   french, chrome, hybrid, volume, dip, led, tone, toner, gloss, lamination, perm, shaping, brow, brows, lip, face, facial,
   bridal, prp]
+# Read as a service only where the heading or the business is in that service's category, or the line names
+# it in other words; else nothing (OBS-37: a med spa's "Cheekbones Enhancement", a spa's "Aromatherapy
+# Enhancement" or an "Enhancements" heading over "Eye Treatment" aren't nail extensions).
+only_in_context: [enhancement, enhancements]
 says_nothing: [appointment, appointments, appointment-based, booking, booked, book ahead, returning clients, existing clients,
   new and returning clients, clients of all ages, all ages, all hair types, salon ownership, salon management, client relationships,
   long-term client relationships, client education, education, current trends, medical direction, customized looks, customized
