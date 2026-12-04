@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.7 (2026-12-04)
+
+Reader fix (OBS-37): the word "enhancement" is read as nail extensions only when the heading, the business or other words in the line are about nails; elsewhere the line is read from its other words or left unknown, as section 8 requires (a med spa's "Cheekbones Enhancement" is cheek filler, a spa's "Aromatherapy Enhancement" is massage). "Cheek, chin and jawline enhancement" are read as the matching fillers. Conformance test cases can give the business's kind (`kind`), passed to a reader only when a case has one. Checked against 168,908 real menu lines: none at a nail business changed. No codes changed.
+
+Codes: frozen, compared with 0.9.6.
+Ontology `22b02732ccdd`. Specification: [/specification/0.9.7/](/specification/0.9.7/); downloads: [/downloads/0.9.7/](/downloads/0.9.7/).
+
 ## 0.9.6 (2026-11-30)
 
 Licences adopted (OBS-17): Apache 2.0 for the specification and code (LICENSE), CC BY 4.0 for the vocabulary, exports and documentation (LICENSE-CC-BY-4.0), granted by Revelle LLC; contributions take a DCO sign-off. No separate evaluation gate before 1.0 (OBS-15): the conformance suite, the playground and public issues are the review. Facials have the area facet (OBS-36): underarm, butt, belly and neck facials are their own price groups; a concept can name the value it usually has (`usual`, `obs:usualValue`: a facial's area is the face, a back facial's the back), which reads the same as saying nothing. No codes changed.
