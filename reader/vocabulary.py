@@ -544,6 +544,12 @@ def classify_line(name: str, section: Optional[str] = None, description: Optiona
         for cat in cats:
             each = [k for w in weak_words for k in _read_in(tax, w, cat)] if len(weak_words) > 1 else []
             service_keys += each or _read_in(tax, text, cat, section)
+    elif (service_keys and weak and not section_keys and kind_cats and 'hair' not in kind_cats
+          and _category_of(tax, service_keys) == {'hair'}):
+        # ...read as hair with no heading to read it by, at a business that does no hair ("Ombre" or "Color"
+        # under a nail salon's "Add On"): read inside the business's categories, else nothing (ambiguous is
+        # unknown, OBS-37). Only hair: a salon's kind says hair alone, though most also wax and do facials.
+        service_keys = [k for cat in sorted(kind_cats) for k in _read_in(tax, text, cat)]
     elif service_keys and context and len(_category_of(tax, service_keys)) > 1:
         in_context = [k for k in service_keys if tax.terms[k].category in context]
         service_keys = in_context or service_keys
@@ -564,8 +570,9 @@ def classify_line(name: str, section: Optional[str] = None, description: Optiona
         service_keys = section_keys if len(section_keys) == 1 else []
         out.via = 'section' if service_keys else None
     if not service_keys and out.area != 'unstated' and not section_keys and not heading_unread:
-        # "Chin", "Full Legs" with no section that says otherwise: waxing, unless an injector's or a med spa's
-        if 'injectables' not in kind_cats:          # (a category: waxing is the commonest line with one)
+        # "Chin", "Full Legs" with no section that says otherwise: waxing, unless an injector's or a med spa's,
+        # or a nail salon's ("Toe Cut", "Hand Color Change": an area of a manicure or a pedicure)
+        if not kind_cats & {'injectables', 'nails'}:  # (a category: waxing is the commonest line with one)
             service_keys = ['hair_removal']
             out.via = 'business'
     if service_keys and out.area == 'brows' and any(tax.is_under(k, 'hair_removal') for k in service_keys):
