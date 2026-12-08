@@ -36,3 +36,8 @@ cases:
 - {id: area-alone, about: "An area alone, with no heading or business, is waxing", text: Full Legs, expect: {codes: ['05']}}
 - {id: roots-under-color, about: "'Root' needs context: under a colour heading it is root colour", text: Root Touch Up, heading: Color, kind: salon, expect: {codes: ['01.04.02']}}
 - {id: roots-elsewhere, about: "'Root' with nothing about hair is unknown, never root colour", text: Periodontal Scaling & Root Planing, heading: General Dentistry, kind: medspa, expect: {codes: []}}
+- {id: device-led, about: "Each skin device is its own technique: LED alone is never microcurrent", text: LED Light Therapy, heading: Facial Add-Ons, expect: {codes: ['06.04.01']}}
+- {id: device-microcurrent, text: NuFace Microcurrent, heading: Facials, expect: {codes: ['06.04.02']}}
+- {id: device-high-frequency, text: High Frequency, heading: Add-Ons, expect: {codes: ['06.04.03']}}
+- {id: devices-two-named, about: "Two devices named, both read; the third isn't", text: LED & Microcurrent, expect: {codes: ['06.04.01', '06.04.02']}}
+- {id: device-unnamed, about: "A device with no technique of its own is the service", text: Galvanic Treatment, heading: Add-Ons, expect: {codes: ['06.04']}}
