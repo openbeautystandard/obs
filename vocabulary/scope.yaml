@@ -30,7 +30,7 @@ out_of_scope: [abdominoplasty, acoustic wave, acupressure, acupuncture, adhd, al
 context_words: [laser, style, tint, color, colour, classic, gel, wax, waxing, treatment, style, styling, cut, trim, lift,
   peel, mask, polish, basic, deluxe, signature, express, tan, thread, threading, extensions, removal, set, design, designs,
   french, chrome, hybrid, volume, dip, led, tone, toner, gloss, lamination, perm, shaping, brow, brows, lip, face, facial,
-  bridal, prp]
+  bridal, prp, ombre, ombré, sombre, platinum, root, roots]
 # Read as a service only where the heading or the business is in that service's category, or the line names
 # it in other words; else nothing (OBS-37: a med spa's "Cheekbones Enhancement", a spa's "Aromatherapy
 # Enhancement" or an "Enhancements" heading over "Eye Treatment" aren't nail extensions).

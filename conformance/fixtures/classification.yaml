@@ -31,3 +31,8 @@ cases:
 - {id: enhancements-heading-at-a-nail-salon, about: "OBS-37: at a nail salon it is nail extensions", text: Ombre Full Set, heading: Enhancements, kind: nail_salon, expect: {codes: ['02.03']}}
 - {id: enhancements-alone-at-a-nail-salon, about: "OBS-37", text: Enhancements, kind: nail_salon, expect: {codes: ['02.03']}}
 - {id: enhancements-alone, about: "OBS-37: alone, with no heading or business, unknown", text: Enhancements, expect: {codes: []}}
+- {id: hair-word-at-a-nail-salon, about: "A hair word under a heading that says nothing, at a business that does no hair, is unknown", text: Ombre, heading: Add On, kind: nail_salon, expect: {codes: []}}
+- {id: area-alone-at-a-nail-salon, about: "An area alone at a nail salon is part of a manicure or pedicure, never waxing", text: Toe Cut, kind: nail_salon, expect: {codes: []}}
+- {id: area-alone, about: "An area alone, with no heading or business, is waxing", text: Full Legs, expect: {codes: ['05']}}
+- {id: roots-under-color, about: "'Root' needs context: under a colour heading it is root colour", text: Root Touch Up, heading: Color, kind: salon, expect: {codes: ['01.04.02']}}
+- {id: roots-elsewhere, about: "'Root' with nothing about hair is unknown, never root colour", text: Periodontal Scaling & Root Planing, heading: General Dentistry, kind: medspa, expect: {codes: []}}
