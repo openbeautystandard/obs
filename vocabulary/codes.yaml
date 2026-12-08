@@ -205,3 +205,6 @@ codes:
 - {code: '02.06', key: nails.paraffin, status: active}
 - {code: '06.09', key: skin.uv_tanning, status: active}
 - {code: '07.05', key: makeup.strip_lashes, status: active}
+- {code: '06.04.01', key: skin.devices.led, status: active}
+- {code: '06.04.02', key: skin.devices.microcurrent, status: active}
+- {code: '06.04.03', key: skin.devices.high_frequency, status: active}

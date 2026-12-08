@@ -850,12 +850,27 @@
   - key: skin.devices
     label: LED, microcurrent & high frequency
     slug: led-light-therapy
-    words: [led, led light, led therapy, red light, light therapy, microcurrent, high frequency, nuface, led light therapy,
-      red light therapy, oxygen infusion, galvanic current, electroporation, ultrasound, ultrasonic treatment, micro current,
-      blue light, galvanic, phototherapy, infrared light, led facial, 'led, microcurrent & high frequency']
+    # Each device is its own technique, so a business can say LED and high frequency without microcurrent;
+    # the words no technique has (galvanic, oxygen infusion, electroporation, ultrasound) stay the service's
+    words: [oxygen infusion, galvanic current, electroporation, ultrasound, ultrasonic treatment, galvanic,
+      'led, microcurrent & high frequency']
     was:
       need: [skin.devices]
       spec: [LED Light Therapy]
+    children:
+    - key: skin.devices.led
+      label: LED light therapy
+      slug: led-therapy
+      words: [led, led light, led therapy, red light, light therapy, led light therapy, red light therapy, blue light,
+        phototherapy, infrared light, led facial]
+    - key: skin.devices.microcurrent
+      label: Microcurrent
+      slug: microcurrent
+      words: [microcurrent, micro current, nuface]
+    - key: skin.devices.high_frequency
+      label: High frequency
+      slug: high-frequency
+      words: [high frequency]
   - key: skin.tightening
     label: Skin tightening
     slug: skin-tightening
