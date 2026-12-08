@@ -1,0 +1,45 @@
+{
+ "obs": "0.9.8",
+ "status": "draft, not approved",
+ "ontology": "75ccc4afccc1",
+ "source_commit": "46dbe0b1",
+ "licence": {
+  "vocabulary": "CC-BY-4.0"
+ },
+ "counts": {
+  "categories": 14,
+  "services": 76,
+  "techniques": 105,
+  "facets": 9,
+  "expertise": 31,
+  "occasions": 16,
+  "salon_facts": 15,
+  "triples": 5143
+ },
+ "files": [
+  {
+   "path": "obs.ttl",
+   "sha256": "59dd96d4b308f360f93e109958fbd2d43ede901195d5d97a3b89d108889f0955"
+  },
+  {
+   "path": "obs.jsonld",
+   "sha256": "fc63159a9bf6cc9e2bebe1c983f42af985b2b53abccfe59c6455fde27849ef52"
+  },
+  {
+   "path": "obs.json",
+   "sha256": "dcfb24c17669b7adf717822551ce9ddd58bea541575a539528bff333eb2a3b48"
+  },
+  {
+   "path": "codes.yaml",
+   "sha256": "a10451c007f17096175f8eabb0ccdd262ddbd91df67993f21f5176fccc37e6ae"
+  },
+  {
+   "path": "codes.json",
+   "sha256": "da5ea6f95a794b215db45b2cc607fab36398188c90423b456644474c95d0970c"
+  },
+  {
+   "path": "codes.csv",
+   "sha256": "25792b55155aada018dff493e4c7a084f18a0642d52bd01266e521abf74ef0cd"
+  }
+ ]
+}

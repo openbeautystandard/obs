@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.8 (2026-12-08)
+
+New techniques (OBS-41): "LED, microcurrent & high frequency" (06.04) has three techniques with their own codes, LED light therapy (06.04.01), Microcurrent (06.04.02) and High frequency (06.04.03), so a business can say which devices it has. Nothing renamed or retired: 06.04 stays the reading for device lines that name none of the three ("Galvanic Treatment"), and a search for 06.04 still finds them all. Reader fix (OBS-40): "root", "roots", "ombre" and "platinum" count as hair colour only when the heading, the business or other words in the line are about hair (a dentist's "Root Planing" is no longer root colour); a hair-only reading at a business that does no hair is read in its own categories or left unknown; a body area alone at a nail salon ("Toe Cut") is no longer read as waxing. Ten conformance test cases added. Three codes added; none changed.
+
+Codes: frozen, compared with 0.9.7.
+Added: `06.04.01 skin.devices.led`; `06.04.02 skin.devices.microcurrent`; `06.04.03 skin.devices.high_frequency`.
+Ontology `75ccc4afccc1`. Specification: [/specification/0.9.8/](/specification/0.9.8/); downloads: [/downloads/0.9.8/](/downloads/0.9.8/).
+
 ## 0.9.7 (2026-12-04)
 
 Reader fix (OBS-37): the word "enhancement" is read as nail extensions only when the heading, the business or other words in the line are about nails; elsewhere the line is read from its other words or left unknown, as section 8 requires (a med spa's "Cheekbones Enhancement" is cheek filler, a spa's "Aromatherapy Enhancement" is massage). "Cheek, chin and jawline enhancement" are read as the matching fillers. Conformance test cases can give the business's kind (`kind`), passed to a reader only when a case has one. Checked against 168,908 real menu lines: none at a nail business changed. No codes changed.
