@@ -29,7 +29,7 @@ from obs_paths import OBS, READER, VOCAB  # noqa: E402
 
 ROOT = OBS
 SRC = VOCAB
-SPEC_VERSION = '0.9.7'
+SPEC_VERSION = '0.9.8'
 BASE = 'https://openbeautystandard.org/'
 NS = BASE + 'ns#'
 LICENCE = 'https://creativecommons.org/licenses/by/4.0/'

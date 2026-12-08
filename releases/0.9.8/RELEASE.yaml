@@ -1,0 +1,16 @@
+release: 0.9.8
+date: '2026-12-08'
+status: public draft for comment
+ontology: 75ccc4afccc1
+codes: frozen
+notes: 'New techniques (OBS-41): "LED, microcurrent & high frequency" (06.04) has
+  three techniques with their own codes, LED light therapy (06.04.01), Microcurrent
+  (06.04.02) and High frequency (06.04.03), so a business can say which devices it
+  has. Nothing renamed or retired: 06.04 stays the reading for device lines that name
+  none of the three ("Galvanic Treatment"), and a search for 06.04 still finds them
+  all. Reader fix (OBS-40): "root", "roots", "ombre" and "platinum" count as hair
+  colour only when the heading, the business or other words in the line are about
+  hair (a dentist''s "Root Planing" is no longer root colour); a hair-only reading
+  at a business that does no hair is read in its own categories or left unknown; a
+  body area alone at a nail salon ("Toe Cut") is no longer read as waxing. Ten conformance
+  test cases added. Three codes added; none changed.'
