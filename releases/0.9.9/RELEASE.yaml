@@ -1,0 +1,13 @@
+release: 0.9.9
+date: '2026-12-15'
+status: public draft for comment
+ontology: d868a28d5919
+codes: frozen
+notes: 'A split (OBS-45): "Brow tint & henna" (04.02) was one concept for two services,
+  a dye tint and a henna tint, which are different products priced differently. It
+  is now Brow tint (04.04) and Brow henna (04.05). 04.02 means both, so it can''t
+  be narrowed to either: it is retired (`deprecated`, `replaced_by` both new codes),
+  its key not reused, and a request for 04.02 is answered as 04.04 with a note naming
+  04.05 too. A line naming both ("Brow Tint & Henna") reads as both; Brow lamination
+  includes Brow tint. Six conformance test cases added, including the first search
+  case on a real retired code. Two codes added; one retired, none removed or reassigned.'

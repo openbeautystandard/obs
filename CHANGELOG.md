@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.9 (2026-12-15)
+
+A split (OBS-45): "Brow tint & henna" (04.02) was one concept for two services, a dye tint and a henna tint, which are different products priced differently. It is now Brow tint (04.04) and Brow henna (04.05). 04.02 means both, so it can't be narrowed to either: it is retired (`deprecated`, `replaced_by` both new codes), its key not reused, and a request for 04.02 is answered as 04.04 with a note naming 04.05 too. A line naming both ("Brow Tint & Henna") reads as both; Brow lamination includes Brow tint. Six conformance test cases added, including the first search case on a real retired code. Two codes added; one retired, none removed or reassigned.
+
+Codes: frozen, compared with 0.9.8.
+Added: `04.04 brows.tinting`; `04.05 brows.henna`.
+Retired: `04.02 brows.tint -> 04.04, 04.05`.
+Ontology `d868a28d5919`. Specification: [/specification/0.9.9/](/specification/0.9.9/); downloads: [/downloads/0.9.9/](/downloads/0.9.9/).
+
 ## 0.9.8 (2026-12-08)
 
 New techniques (OBS-41): "LED, microcurrent & high frequency" (06.04) has three techniques with their own codes, LED light therapy (06.04.01), Microcurrent (06.04.02) and High frequency (06.04.03), so a business can say which devices it has. Nothing renamed or retired: 06.04 stays the reading for device lines that name none of the three ("Galvanic Treatment"), and a search for 06.04 still finds them all. Reader fix (OBS-40): "root", "roots", "ombre" and "platinum" count as hair colour only when the heading, the business or other words in the line are about hair (a dentist's "Root Planing" is no longer root colour); a hair-only reading at a business that does no hair is read in its own categories or left unknown; a body area alone at a nail salon ("Toe Cut") is no longer read as waxing. Ten conformance test cases added. Three codes added; none changed.
