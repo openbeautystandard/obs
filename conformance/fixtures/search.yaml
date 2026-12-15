@@ -75,6 +75,11 @@ cases:
   request: {service_code: '01.04.98', facets: {extent: partial, length: long}, expand: exact}
   expect: {j1: exact, h1: exact, h5: exact}
   notes: ['01.04.98 is retired; answered as 01.04.06']
+- id: split-code-answers-as-its-first-replacement
+  about: "OBS-45: 04.02 (Brow tint & henna) was split into 04.04 Brow tint and 04.05 Brow henna. A request for it is answered as the first, and the note names both, so a split never silently becomes one narrower concept. No menu here has brows."
+  request: {service_code: '04.02', expand: exact}
+  expect: {}
+  notes: ['04.02 is retired; answered as 04.04 (also replaced by 04.05)']
 - id: no-usable-code
   request: {facets: {visit: fill}}
   error: invalid_request

@@ -41,3 +41,8 @@ cases:
 - {id: device-high-frequency, text: High Frequency, heading: Add-Ons, expect: {codes: ['06.04.03']}}
 - {id: devices-two-named, about: "Two devices named, both read; the third isn't", text: LED & Microcurrent, expect: {codes: ['06.04.01', '06.04.02']}}
 - {id: device-unnamed, about: "A device with no technique of its own is the service", text: Galvanic Treatment, heading: Add-Ons, expect: {codes: ['06.04']}}
+- {id: brow-tint, about: "OBS-45: brow tint and brow henna are two services; a tint is never henna", text: Brow Tint, heading: Brows, expect: {codes: ['04.04']}}
+- {id: brow-henna, about: "OBS-45: henna is its own service", text: Henna Brows, heading: Brows, expect: {codes: ['04.05']}}
+- {id: brow-henna-tint, about: "OBS-45: a henna tint is henna", text: Henna Brow Tint, heading: Brows, expect: {codes: ['04.05']}}
+- {id: brow-tint-and-henna, about: "OBS-45: a line naming both reads as both", text: Brow Tint & Henna, heading: Brows, expect: {codes: ['04.04', '04.05']}}
+- {id: brow-wax-and-tint, about: "OBS-45: a wax with a tint is a combination of the wax and the tint", text: Brow Wax & Tint, heading: Brows, expect: {codes: ['04.01.01', '04.04'], facets: {line: combo}}}

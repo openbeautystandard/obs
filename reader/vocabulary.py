@@ -271,14 +271,21 @@ def _cached(directory: str) -> Taxonomy:
     return load(directory)
 
 
+@lru_cache(maxsize=4)
+def _of_base(base: str) -> Taxonomy:
+    return _cached(str(Path(base) / 'taxonomy'))
+
+
 def taxonomy() -> Taxonomy:
-    """The taxonomy of this app (REFERENCE_DIR/taxonomy), loaded once per process."""
+    """The taxonomy of this app (REFERENCE_DIR/taxonomy), loaded once per process. Looked up by the
+    setting itself (2026-12-09: a crawler's /search called this ~1,100 times a page, and making the
+    folder's Path each time was 1.4 s of every 14.6 s in a profile)."""
     try:
         from flask import current_app
         base = current_app.config.get('REFERENCE_DIR') or 'reference'
     except RuntimeError:                      # outside the app: scripts, the evaluation
         base = 'reference'
-    return _cached(str(Path(base) / 'taxonomy'))
+    return _of_base(str(base))
 
 
 # ---- Reading a menu line ----
