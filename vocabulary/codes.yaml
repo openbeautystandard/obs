@@ -94,7 +94,7 @@ codes:
 - {code: '04.01', key: brows.shaping, status: active}
 - {code: '04.01.01', key: brows.shaping.wax, status: active}
 - {code: '04.01.02', key: brows.shaping.thread, status: active}
-- {code: '04.02', key: brows.tint, status: active}
+- {code: '04.02', key: brows.tint, status: deprecated, replaced_by: ['04.04', '04.05']}
 - {code: '04.03', key: brows.lamination, status: active}
 - {code: '05', key: hair_removal, status: active}
 - {code: '05.01', key: hair_removal.wax, status: active}
@@ -208,3 +208,5 @@ codes:
 - {code: '06.04.01', key: skin.devices.led, status: active}
 - {code: '06.04.02', key: skin.devices.microcurrent, status: active}
 - {code: '06.04.03', key: skin.devices.high_frequency, status: active}
+- {code: '04.04', key: brows.tinting, status: active}
+- {code: '04.05', key: brows.henna, status: active}

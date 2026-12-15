@@ -689,19 +689,27 @@
       words: [brow threading, eyebrow threading, brow thread, eyebrow thread]
       was:
         spec: [Brow Threading]
-  - key: brows.tint
-    label: Brow tint & henna
+  - key: brows.tinting
+    label: Brow tint
     slug: brow-tinting
-    words: [brow tint, eyebrow tint, brow tinting, brow henna, henna brows, eyebrow tinting, brow color, henna brow tint,
-      brow tint & henna]
+    words: [brow tint, eyebrow tint, brow tinting, eyebrow tinting, brow color, brow colour, brow dye, eyebrow dye,
+      brow tint & henna, brow tint and henna]
     was:
       need: [brows.tint]
-      spec: [Brow Tinting, Brow Henna]
+      spec: [Brow Tinting]
+  - key: brows.henna
+    label: Brow henna
+    slug: brow-henna
+    words: [brow henna, henna brows, henna brow, eyebrow henna, henna brow tint, henna tint, brow henna tint,
+      brow tint & henna, brow tint and henna]
+    was:
+      need: [brows.tint]
+      spec: [Brow Henna]
   - key: brows.lamination
     label: Brow lamination
     slug: brow-lamination
     words: [brow lamination, eyebrow lamination, brow lift, laminated brows]
-    includes: [brows.shaping, brows.tint]
+    includes: [brows.shaping, brows.tinting]
     was:
       need: [brows.lamination]
       spec: [Brow Lamination]
