@@ -80,6 +80,11 @@ cases:
   request: {service_code: '04.02', expand: exact}
   expect: {}
   notes: ['04.02 is retired; answered as 04.04 (also replaced by 04.05)']
+- id: retired-wigs-answer-as-the-new-service
+  about: "OBS-48: 01.07.06 (Wigs & toppers, under Extensions) is now 01.13 Wigs, a service of its own. No menu here has wigs."
+  request: {service_code: '01.07.06', expand: exact}
+  expect: {}
+  notes: ['01.07.06 is retired; answered as 01.13']
 - id: no-usable-code
   request: {facets: {visit: fill}}
   error: invalid_request
