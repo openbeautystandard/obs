@@ -1,0 +1,18 @@
+release: 0.9.10
+date: '2027-01-01'
+status: public draft for comment
+ontology: 3565d4c43c97
+codes: frozen
+notes: 'Wigs and textured hair (OBS-48). Wigs is its own service (01.13), with Wig
+  install, Custom wigs, Lace front wigs and Wig styling & maintenance: installing,
+  making and styling a wig are different jobs, and all read as one technique of hair
+  extensions before. 01.07.06 is retired (`deprecated`, `replaced_by` 01.13), and
+  a request for it is answered as 01.13. 01.07 is now labelled Extensions; its code
+  and meaning are unchanged. New techniques: eleven extension methods, from genius
+  weft to halo; Hair tinsel, which is no longer priced with full installs; two-strand
+  and flat twists; five for locs; six for natural hair; Money piece and Custom color.
+  Custom color is never read from a menu line: "Custom Color" lines stay All-over
+  color. Reader fixes: "halo" is a hair extension only where the line or its heading
+  is about hair, else the laser; I-Tip and K-Tip lines are read as their methods without
+  a heading. Sixteen conformance test cases added. Thirty-two codes added; one retired,
+  none removed or reassigned.'

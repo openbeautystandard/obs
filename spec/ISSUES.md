@@ -1,6 +1,6 @@
 # OBS: issues
 
-**Snapshot at OBS 0.9.9.** The live tracker, with every decision and its reasoning, is
+**Snapshot at OBS 0.9.10.** The live tracker, with every decision and its reasoning, is
 [GitHub Issues](https://github.com/openbeautystandard/obs/issues): comment there, or open a new issue.
 Decided issues are closed with the decision in the closing comment; open ones say what's next.
 
@@ -46,3 +46,4 @@ Decided issues are closed with the decision in the closing comment; open ones sa
 | [#40](https://github.com/openbeautystandard/obs/issues/40) | OBS-40: Hair colour words and lone body areas read without context | closed | bug, reader, conformance |
 | [#41](https://github.com/openbeautystandard/obs/issues/41) | OBS-41: LED, microcurrent and high frequency share one code | closed | enhancement, ontology |
 | [#45](https://github.com/openbeautystandard/obs/issues/45) | OBS-45: Brow tint and brow henna share one code | closed | enhancement, ontology |
+| [#48](https://github.com/openbeautystandard/obs/issues/48) | OBS-48: Wigs share a service with extensions, and textured-hair services have no codes | closed | enhancement, reader, ontology |
