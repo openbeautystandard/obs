@@ -194,6 +194,10 @@
       words: [dimension, dimensional, dimensional color, dimensional blonde]
       was:
         spec: [Dimensional Color]
+    - key: hair.color.money_piece
+      label: Money piece
+      slug: money-piece
+      words: [money piece, money piece highlight, money piece foil, money piece color, money piece balayage, face framing money piece]
     - key: hair.color.blonding
       label: Blonding
       slug: blonding
@@ -239,6 +243,11 @@
       words: [clean color, ammonia free color, organic color]
       was:
         spec: [Clean Color]
+    - key: hair.color.custom
+      label: Custom color
+      slug: custom-color
+      read: false
+      words: [custom color]
   - key: hair.texture
     label: Smoothing, perms & relaxers
     slug: smoothing-perms-relaxers
@@ -310,14 +319,14 @@
       words: [hair loss, hair loss treatment, thinning hair, hair thinning, hair restoration, hair regrowth, hair growth treatment,
         prp hair, prp hair restoration, prp for hair, scalp prp, laser hair growth, low level laser therapy, alopecia treatment]
   - key: hair.extensions
-    label: Extensions & wigs
+    label: Extensions
     slug: extensions
-    words: [extension, tapein, handtied, k tip, ktip, itip, fusion, sewin, clip in, hair replacement, sew ins, tape ins, weft
-        installation, hair tinsel, tinsel, microlinks, mesh integration, hair system, hairpiece, custom hairpieces, alternative
-        hair, added length, adding length, bring their own hair, bringing their own hair, micro point links, hair strips,
+    words: [extension, tapein, handtied, fusion, sewin, clip in, hair replacement, sew ins, tape ins, weft
+        installation, mesh integration, hair system, hairpiece, custom hairpieces, alternative
+        hair, added length, adding length, bring their own hair, bringing their own hair, hair strips,
       weaving, hair weaving, hair additions, hair pieces, long-wear installs, hair extensions, hand-tied extensions, extension
         install, extensions & wigs]
-    not_with: [gel, gel-x, acrylic, nail, nails, lash, lashes, eyelash, eyelashes, polygel, dip, dipping, powder, tips, tip]
+    not_with: [gel, gel-x, acrylic, nail, nails, lash, lashes, eyelash, eyelashes, polygel, dip, dipping, powder]
     facets: [visit, length]
     was:
       need: [hair.extensions]
@@ -340,33 +349,105 @@
     - key: hair.extensions.k_tip
       label: K-tip & fusion
       slug: k-tip-and-fusion
-      words: [k-tip and fusion]
+      words: [k tip, ktip, k-tip and fusion, keratin tip, keratin bond]
       was:
         spec: [K-Tip and Fusion]
     - key: hair.extensions.i_tip
       label: I-tip
       slug: i-tip
-      words: [i-tip]
+      words: [i-tip, itip]
       was:
         spec: [I-Tip]
     - key: hair.extensions.sew_in
       label: Sew-in & weave
       slug: sew-in-and-weaves
-      words: [sew in, weave, quick weave, closure, frontal, sew-in and weaves]
+      words: [sew in, weave, sew-in and weaves]
       was:
         spec: [Sew-In and Weaves]
-    - key: hair.extensions.wigs
-      label: Wigs & toppers
-      slug: wigs-and-toppers
-      words: [wig, wig install, unit install, topper, wigs and toppers]
-      was:
-        spec: [Wigs and Toppers]
     - key: hair.extensions.clip_in
       label: Clip-ins
       slug: clip-ins
       words: [clip-ins]
       was:
         spec: [Clip-Ins]
+    - key: hair.extensions.tinsel
+      label: Hair tinsel
+      slug: hair-tinsel
+      words: [tinsel, hair tinsel, tinsel strands, tinsel strand, fairy hair, fairy hair strands, hair glitter strands]
+      not_with: [nail, nails, gel, gel-x, acrylic, polygel, dip, manicure, mani, pedicure, pedi, polish, lash, lashes, eyelash, eyelashes]
+    - key: hair.extensions.genius_weft
+      label: Genius weft
+      slug: genius-weft
+      words: [genius weft, genius extension, genius weft extension, genius weft install]
+    - key: hair.extensions.machine_weft
+      label: Machine weft
+      slug: machine-weft
+      words: [machine weft, machine tied weft, machine sewn weft, machine weft extension]
+    - key: hair.extensions.microlink
+      label: Microlink & micro-bead
+      slug: microlink-and-micro-bead
+      words: [microlink, micro link, microbead, micro bead, micro ring, micro point link, microlink extension, micro bead extension]
+    - key: hair.extensions.nano_ring
+      label: Nano ring
+      slug: nano-ring
+      words: [nano ring, nano bead, nano tip, nano link, nano ring extension, nano bead extension]
+    - key: hair.extensions.flat_tip
+      label: Flat-tip
+      slug: flat-tip
+      words: [flat tip, flat tip extension]
+    - key: hair.extensions.v_tip
+      label: V-tip
+      slug: v-tip
+      words: [v tip, vtip, v tip extension]
+    - key: hair.extensions.ponytail
+      label: Ponytail extensions
+      slug: ponytail-extensions
+      words: [ponytail extension, extension ponytail, extended ponytail, ponytail install, weave ponytail, frontal ponytail, closure ponytail, quick weave ponytail, ponytail with weave, ponytail with extension]
+    - key: hair.extensions.braidless_sew_in
+      label: Braidless sew-in
+      slug: braidless-sew-in
+      words: [braidless sew in, braidless weave, braidless install, braidless, braidless extension]
+    - key: hair.extensions.quick_weave
+      label: Quick weave
+      slug: quick-weave
+      words: [quick weave, quickweave, closure quick weave, frontal quick weave, quick weave with closure, quick weave with frontal]
+    - key: hair.extensions.closure_frontal
+      label: Closure & frontal
+      slug: closure-and-frontal
+      includes: [hair.extensions.sew_in]
+      words: [closure, frontal, lace closure, lace frontal, closure install, frontal install, closure sew in, frontal sew in]
+    - key: hair.extensions.halo
+      label: Halo extensions
+      slug: halo-extensions
+      words: [halo extension, halo hair extension, halo hair, halo install, halo weft]
+  - key: hair.wigs
+    label: Wigs
+    slug: wigs
+    words: [wig, topper, hair topper, wigs and toppers, extensions & wigs]
+    not_with: [gel, gel-x, acrylic, nail, nails, lash, lashes, eyelash, eyelashes, polygel, dip, dipping, powder]
+    facets: [visit, length]
+    includes: [hair.extensions.closure_frontal]
+    was:
+      need: [hair.extensions.wigs]
+      spec: [Wigs and Toppers]
+    children:
+    - key: hair.wigs.install
+      label: Wig install
+      slug: wig-install
+      words: [wig install, wig installation, unit install, wig application, glueless install, glueless wig install]
+    - key: hair.wigs.custom
+      label: Custom wigs
+      slug: custom-wigs
+      words: [custom wig, custom made wig, custom unit, wig making, wig construction]
+    - key: hair.wigs.lace_front
+      label: Lace front wigs
+      slug: lace-front-wigs
+      words: [lace front, lace front wig, lace wig, full lace wig, frontal wig, closure wig, closure wig install, lace front install, lace front wig install, lace wig install, frontal wig install]
+    - key: hair.wigs.styling
+      label: Wig styling & maintenance
+      slug: wig-styling-and-maintenance
+      includes: [hair.styling]
+      words: [wig styling, wig style, wig maintenance, wig wash, wig cleaning, wig cut, wig color, wig coloring, wig refresh, wig revamp, wig repair, wig styling & maintenance]
   - key: hair.braids
     label: Braids
     slug: braiding
@@ -405,23 +486,51 @@
     - key: hair.braids.twists
       label: Twists & crochet
       slug: twists-crochet
-      words: [twist, passion twist, senegalese, marley twist, kinky twist, crochet, two strand, twists & crochet]
+      words: [twist, passion twist, senegalese, marley twist, kinky twist, crochet, twists & crochet]
       was:
         need: [hair.braids.twists]
+    - key: hair.braids.two_strand
+      label: Two-strand twists
+      slug: two-strand-twists
+      words: [two strand, two strand twist, 2 strand, 2 strand twist]
+    - key: hair.braids.flat_twists
+      label: Flat twists
+      slug: flat-twists
+      words: [flat twist]
   - key: hair.locs
     label: Locs
     slug: locs
-    words: [loc, retwist, re-twist, starter locs, interlocking, sisterlocks, microlocs, loc maintenance, faux locs, loctician,
-      dreadlock, interlock, dread, dread upkeep, faux locks, interlocs, retightening, palm roll, comb coil]
+    words: [loc, loc maintenance, faux locs, loctician, dreadlock, dread, dread upkeep, faux locks]
     includes: [hair.styling]
     was:
       need: [hair.locs]
       spec: [Locs]
+    children:
+    - key: hair.locs.starter
+      label: Starter locs
+      slug: starter-locs
+      words: [starter loc, starter lock, loc start, instant loc, comb coil, start loc]
+    - key: hair.locs.retwist
+      label: Retwist
+      slug: retwist
+      words: [retwist, re-twist, loc retwist, palm roll]
+    - key: hair.locs.interlocking
+      label: Interlocking
+      slug: interlocking
+      words: [interlocking, interlock, interloc, loc interlocking, retightening]
+    - key: hair.locs.sisterlocks
+      label: Sisterlocks & microlocs
+      slug: sisterlocks-and-microlocs
+      includes: [hair.locs.interlocking, hair.locs.retwist]
+      words: [sisterlock, sisterloc, sister lock, sister loc, microloc, micro loc, sisterlocks & microlocs, sisterlock retightening, microloc retightening]
+    - key: hair.locs.styling
+      label: Loc styling
+      slug: loc-styling
+      words: [loc styling, loc style, loc updo]
   - key: hair.natural
     label: Natural hair care
     slug: natural-hair-care
-    words: [wash and go, twist out, detangle, detangling, natural hair, natural hair care, textured hair, texture, coily,
-      curly hair, 4c, finger coils, bantu knots, miracle knots]
+    words: [natural hair, natural hair care, textured hair, texture, coily, curly hair, 4c, miracle knots]
     was:
       need: [hair.natural]
       spec: [Natural Hair Care]
@@ -434,6 +543,31 @@
         need: [hair.silk_press]
         spec: [Silk Press]
         service: [Silk Press]
+    - key: hair.natural.wash_and_go
+      label: Wash and go
+      slug: wash-and-go
+      words: [wash and go, wash n go]
+    - key: hair.natural.twist_out
+      label: Twist out
+      slug: twist-out
+      words: [twist out, twistout]
+    - key: hair.natural.finger_coils
+      label: Finger coils
+      slug: finger-coils
+      words: [finger coil, finger coiling]
+    - key: hair.natural.bantu_knots
+      label: Bantu knots
+      slug: bantu-knots
+      words: [bantu knot]
+    - key: hair.natural.detangling
+      label: Detangling
+      slug: detangling
+      words: [detangle, detangling]
+    - key: hair.natural.big_chop
+      label: Big chop
+      slug: big-chop
+      includes: [hair.cut]
+      words: [big chop]
   - key: hair.beard
     label: Beard trim & shaping
     slug: beard-trims
@@ -1271,6 +1405,8 @@
       slug: powder-brows
       words: [powder brows, powder brow, ombre brows, ombre brow, ombré brows, microshading, micro shading, nano shading,
         shaded brows]
+      was:
+        spec: [Ombre Brows]
     - key: pmu.brows.combo
       label: Combo brows
       slug: combo-brows

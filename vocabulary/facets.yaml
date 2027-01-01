@@ -50,7 +50,7 @@ extent:
   values:
     unstated: {label: ""}
     full: {label: Full, words: [full, full head, whole head, complete]}
-    partial: {label: Partial, words: [partial, half head, half, mini, quarter, face frame, face-frame, face framing, money piece, t-section, t section, peekaboo, accent]}
+    partial: {label: Partial, words: [partial, half head, half, mini, quarter, face frame, face-frame, face framing, t-section, t section, peekaboo, accent]}
     single: {label: Single, words: [single, one, per foil, per row, each]}
 length:
   label: Hair or nail length

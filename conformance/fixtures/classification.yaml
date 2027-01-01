@@ -46,3 +46,18 @@ cases:
 - {id: brow-henna-tint, about: "OBS-45: a henna tint is henna", text: Henna Brow Tint, heading: Brows, expect: {codes: ['04.05']}}
 - {id: brow-tint-and-henna, about: "OBS-45: a line naming both reads as both", text: Brow Tint & Henna, heading: Brows, expect: {codes: ['04.04', '04.05']}}
 - {id: brow-wax-and-tint, about: "OBS-45: a wax with a tint is a combination of the wax and the tint", text: Brow Wax & Tint, heading: Brows, expect: {codes: ['04.01.01', '04.04'], facets: {line: combo}}}
+- {id: money-piece, about: "OBS-48: a money piece is its own technique, no longer a partial anything", text: Money Piece, heading: Color, expect: {codes: ['01.04.15']}}
+- {id: custom-color-picked-only, about: "OBS-48: custom color is picked by a professional, never read from a menu", text: Custom Color, heading: Color, expect: {codes: ['01.04.01']}}
+- {id: genius-weft, about: "OBS-48: each weft is its own technique", text: Genius Weft Extensions, heading: Extensions, expect: {codes: ['01.07.09']}}
+- {id: nano-ring, about: "OBS-48", text: Nano Ring Extensions, heading: Extensions, expect: {codes: ['01.07.12']}}
+- {id: flat-tip, about: "OBS-48: a hair tip is never a nail tip", text: Flat Tip Extensions, heading: Extensions, expect: {codes: ['01.07.13']}}
+- {id: k-tip, about: "OBS-48: a K-tip with no heading is the technique", text: K-Tip Extensions, expect: {codes: ['01.07.03']}}
+- {id: quick-weave, about: "OBS-48: a quick weave is its own technique", text: Quick Weave, heading: Weaves, expect: {codes: ['01.07.17']}}
+- {id: halo-extensions, about: "OBS-48: a halo under Extensions is hair", text: Halo, heading: Hair Extensions, kind: salon, expect: {codes: ['01.07.19']}}
+- {id: halo-laser, about: "OBS-48: a halo at a med spa is the laser, never hair", text: Halo, heading: Laser, kind: medspa, expect: {codes: ['06.06']}}
+- {id: wig-install, about: "OBS-48: wigs are their own service, no longer under Extensions", text: Wig Install, heading: Hair, expect: {codes: ['01.13.01']}}
+- {id: topper-is-a-wig, about: "OBS-48: a topper reads as Wigs", text: Hair Topper, heading: Hair, expect: {codes: ['01.13']}}
+- {id: retwist, about: "OBS-48", text: Retwist, heading: Locs, expect: {codes: ['01.09.02']}}
+- {id: two-strand-twists, about: "OBS-48", text: Two Strand Twists, heading: Natural Hair, expect: {codes: ['01.08.06']}}
+- {id: bantu-knots, about: "OBS-48", text: Bantu Knots, heading: Natural Hair, expect: {codes: ['01.10.05']}}
+- {id: big-chop, about: "OBS-48: a big chop includes its cut", text: Big Chop, heading: Natural Hair, expect: {codes: ['01.10.07']}}
